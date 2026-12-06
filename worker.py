@@ -5,12 +5,14 @@ from email.mime.text import MIMEText
 from datetime import datetime
 import yfinance as yf
 from google import genai
-from github import Github
+from github import Github, Auth
+
 
 def add_log(state, msg):
     ts = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    state["logs"].insert(0, f"[{ts}] {msg}")
+    state.setdefault("logs", []).insert(0, f"[{ts}] {msg}")
     state["logs"] = state["logs"][:50]
+
 
 def send_email_alert(subject, body):
     sender = os.getenv("SENDER_EMAIL", "").strip()
@@ -29,6 +31,7 @@ def send_email_alert(subject, body):
     except Exception:
         pass
 
+
 def get_gold_data():
     ticker = yf.Ticker("GC=F")
     df = ticker.history(period="2d", interval="5m")
@@ -43,6 +46,7 @@ def get_gold_data():
     df["EMA_21"] = df["Close"].ewm(span=21, adjust=False).mean()
     current_price = round(float(df["Close"].iloc[-1]), 2)
     return df, current_price
+
 
 def ask_gemini_decision(api_key, df, current_price):
     client = genai.Client(api_key=api_key)
@@ -69,12 +73,13 @@ def ask_gemini_decision(api_key, df, current_price):
     text = resp.text.strip().replace("```json", "").replace("```", "").strip()
     return json.loads(text)
 
+
 def main():
-    gh_token = os.environ["GH_PAT"]
-    repo_name = os.environ["GITHUB_REPOSITORY"]
+    gh_token = os.environ["GH_PAT"].strip()
+    repo_name = os.environ["GITHUB_REPOSITORY"].strip()
     gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
 
-    gh = Github(gh_token)
+    gh = Github(auth=Auth.Token(gh_token))
     repo = gh.get_repo(repo_name)
     file_content = repo.get_contents("state.json", ref="main")
     state = json.loads(file_content.decoded_content.decode("utf-8"))
@@ -85,43 +90,57 @@ def main():
         state["daily_trade_count"] = 0
 
     if not state.get("bot_running", False):
-        add_log("Background worker skipped: Bot is STOPPED.")
+        add_log(state, "Background worker skipped: Bot is STOPPED.")
     else:
         df, live_price = get_gold_data()
         if live_price is None or df is None:
-            add_log("⚠️ Gold price fetch nahi ho saki.")
+            add_log(state, "⚠️ Gold price fetch nahi ho saki.")
         else:
             trade = state.get("active_trade")
             if trade:
-                hit_tp = (trade["action"] == "BUY" and live_price >= trade["tp"]) or (trade["action"] == "SELL" and live_price <= trade["tp"])
-                hit_sl = (trade["action"] == "BUY" and live_price <= trade["sl"]) or (trade["action"] == "SELL" and live_price >= trade["sl"])
+                hit_tp = (trade["action"] == "BUY" and live_price >= trade["tp"]) or (
+                    trade["action"] == "SELL" and live_price <= trade["tp"]
+                )
+                hit_sl = (trade["action"] == "BUY" and live_price <= trade["sl"]) or (
+                    trade["action"] == "SELL" and live_price >= trade["sl"]
+                )
                 if hit_tp or hit_sl:
-                    pnl = (live_price - trade["entry"]) * trade["qty"] if trade["action"] == "BUY" else (trade["entry"] - live_price) * trade["qty"]
+                    pnl = (
+                        (live_price - trade["entry"]) * trade["qty"]
+                        if trade["action"] == "BUY"
+                        else (trade["entry"] - live_price) * trade["qty"]
+                    )
                     pnl = round(pnl, 2)
-                    state["balance"] = round(state["balance"] + pnl, 2)
+                    state["balance"] = round(state.get("balance", 10000.0) + pnl, 2)
                     label = "TAKE PROFIT HIT ✅" if hit_tp else "STOP LOSS HIT 🛑"
                     trade["exit"] = live_price
                     trade["pnl"] = pnl
                     trade["closed_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-                    state["trade_history"].insert(0, trade)
+                    state.setdefault("trade_history", []).insert(0, trade)
                     state["active_trade"] = None
-                    add_log(f"🔔 {label} @ ${live_price} | P&L: ${pnl}")
-                    send_email_alert(f"Gold Bot: {label} (${pnl})", f"Closed at ${live_price}. P&L: ${pnl}. Balance: ${state['balance']}")
+                    add_log(state, f"🔔 {label} @ ${live_price} | P&L: ${pnl}")
+                    send_email_alert(
+                        f"Gold Bot: {label} (${pnl})",
+                        f"Closed at ${live_price}. P&L: ${pnl}. Balance: ${state['balance']}",
+                    )
                 else:
-                    add_log(f"Monitoring {trade['action']} @ ${live_price} (TP: ${trade['tp']} | SL: ${trade['sl']})")
+                    add_log(
+                        state,
+                        f"Monitoring {trade['action']} @ ${live_price} (TP: ${trade['tp']} | SL: ${trade['sl']})",
+                    )
             else:
                 max_trades = int(state.get("max_daily_trades", 3))
-                if state["daily_trade_count"] >= max_trades:
-                    add_log(f"📌 Daily limit ({max_trades} trades) poori ho chuki hai.")
+                if state.get("daily_trade_count", 0) >= max_trades:
+                    add_log(state, f"📌 Daily limit ({max_trades} trades) poori ho chuki hai.")
                 elif not gemini_key:
-                    add_log("⚠️ GEMINI_API_KEY secret set nahi hai.")
+                    add_log(state, "⚠️ GEMINI_API_KEY secret set nahi hai.")
                 else:
                     try:
                         decision = ask_gemini_decision(gemini_key, df, live_price)
                         action = decision.get("action", "HOLD").upper()
                         conf = decision.get("confidence", 0)
                         reason = decision.get("reason", "")
-                        add_log(f"🧠 AI: {action} ({conf}%) - {reason}")
+                        add_log(state, f"🧠 AI: {action} ({conf}%) - {reason}")
                         if action in ["BUY", "SELL"] and conf >= 70:
                             qty = float(state.get("lot_size", 0.3))
                             tp = round(float(decision["take_profit"]), 2)
@@ -133,21 +152,28 @@ def main():
                                 "sl": sl,
                                 "qty": qty,
                                 "reason": reason,
-                                "opened_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                                "opened_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                             }
-                            state["daily_trade_count"] += 1
-                            add_log(f"✅ OPENED ({state['daily_trade_count']}/{max_trades}) {action} @ ${live_price} | TP: ${tp} | SL: ${sl}")
-                            send_email_alert(f"Gold Trade Opened: {action} @ ${live_price}", f"{action} {qty} oz @ ${live_price}, TP: ${tp}, SL: ${sl}\nReason: {reason}")
+                            state["daily_trade_count"] = state.get("daily_trade_count", 0) + 1
+                            add_log(
+                                state,
+                                f"✅ OPENED ({state['daily_trade_count']}/{max_trades}) {action} @ ${live_price} | TP: ${tp} | SL: ${sl}",
+                            )
+                            send_email_alert(
+                                f"Gold Trade Opened: {action} @ ${live_price}",
+                                f"{action} {qty} oz @ ${live_price}, TP: ${tp}, SL: ${sl}\nReason: {reason}",
+                            )
                     except Exception as e:
-                        add_log(f"⚠️ AI Error: {e}")
+                        add_log(state, f"⚠️ AI Error: {e}")
 
     repo.update_file(
         path="state.json",
         message="Update trading state from background worker",
         content=json.dumps(state, indent=2),
         sha=file_content.sha,
-        branch="main"
+        branch="main",
     )
+
 
 if __name__ == "__main__":
     main()
