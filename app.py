@@ -84,7 +84,7 @@ def add_log(state, msg):
 
 def send_email_alert(sender_email, app_password, receiver_email, subject, body):
     if not (sender_email and app_password and receiver_email):
-        return
+        return False
     try:
         msg = MIMEText(body)
         msg["Subject"] = subject
@@ -145,7 +145,6 @@ state = load_state()
 if "last_state_error" in st.session_state:
     st.warning(f"state.json sync note: {st.session_state['last_state_error']}")
 
-# Sidebar
 with st.sidebar:
     st.header("🔑 API & Email Settings")
     default_gemini = st.secrets.get("GEMINI_API_KEY", "")
@@ -181,9 +180,8 @@ with st.sidebar:
         st.success("Saved!")
         st.rerun()
 
-# Main UI
 st.title("🪙 Gold (XAU/USD) AI Autonomous Trading Dashboard")
-st.caption("Synced with state.json + Background Worker | Real-Time Paper Trading")
+st.caption("Synced with state.json + Background Worker | Auto-Stop After Daily Max Trades")
 
 df, live_price = get_gold_data()
 total_pnl = round(sum(t.get("pnl", 0) for t in state.get("trade_history", [])), 2)
@@ -255,6 +253,9 @@ with right_col:
             state.setdefault("trade_history", []).insert(0, trade)
             state["active_trade"] = None
             add_log(state, f"Manual Close @ ${live_price} | P&L: ${pnl}")
+            if state.get("daily_trade_count", 0) >= int(max_daily_trades):
+                state["bot_running"] = False
+                add_log(state, f"🛑 Daily limit ({int(max_daily_trades)}) complete—bot auto-stopped.")
             save_state(state)
             send_email_alert(
                 sender_email,
@@ -267,7 +268,6 @@ with right_col:
     else:
         st.write("Koi active trade nahi hai. Bot best opportunity ka intezar kar raha hai...")
 
-# Live loop while browser tab is open
 if state.get("bot_running") and live_price and gemini_key:
     trade = state.get("active_trade")
     changed = False
@@ -294,6 +294,9 @@ if state.get("bot_running") and live_price and gemini_key:
             state.setdefault("trade_history", []).insert(0, trade)
             state["active_trade"] = None
             add_log(state, f"🔔 {label} @ ${live_price} | P&L: ${pnl}")
+            if state.get("daily_trade_count", 0) >= int(max_daily_trades):
+                state["bot_running"] = False
+                add_log(state, f"🛑 Daily limit ({int(max_daily_trades)}) complete—bot auto-stopped.")
             changed = True
             save_state(state)
             send_email_alert(
@@ -305,8 +308,10 @@ if state.get("bot_running") and live_price and gemini_key:
             )
     else:
         if state.get("daily_trade_count", 0) >= int(max_daily_trades):
-            add_log(state, f"📌 Aaj ki daily limit ({int(max_daily_trades)} trades) poori ho chuki hai.")
-            changed = True
+            state["bot_running"] = False
+            add_log(state, f"🛑 Daily limit ({int(max_daily_trades)}) complete—bot auto-stopped.")
+            save_state(state)
+            st.rerun()
         else:
             try:
                 decision = ask_gemini_decision(gemini_key, df, live_price)
