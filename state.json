@@ -8,6 +8,7 @@
   "daily_trade_date": "2026-12-06",
   "daily_trade_count": 0,
   "logs": [
+    "[15:33:09] \ud83d\ude80 Bot Started (Synced to state.json)",
     "[15:32:57] \u26a0\ufe0f AI Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
   ]
 }
