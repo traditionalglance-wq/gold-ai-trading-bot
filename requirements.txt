@@ -3,3 +3,4 @@ yfinance
 google-genai
 pandas
 plotly
+PyGithub
