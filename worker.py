@@ -96,6 +96,7 @@ def main():
         if live_price is None or df is None:
             add_log(state, "⚠️ Gold price fetch nahi ho saki.")
         else:
+            max_trades = int(state.get("max_daily_trades", 3))
             trade = state.get("active_trade")
             if trade:
                 hit_tp = (trade["action"] == "BUY" and live_price >= trade["tp"]) or (
@@ -119,6 +120,9 @@ def main():
                     state.setdefault("trade_history", []).insert(0, trade)
                     state["active_trade"] = None
                     add_log(state, f"🔔 {label} @ ${live_price} | P&L: ${pnl}")
+                    if state.get("daily_trade_count", 0) >= max_trades:
+                        state["bot_running"] = False
+                        add_log(state, f"🛑 Daily limit ({max_trades}) complete—bot auto-stopped.")
                     send_email_alert(
                         f"Gold Bot: {label} (${pnl})",
                         f"Closed at ${live_price}. P&L: ${pnl}. Balance: ${state['balance']}",
@@ -129,9 +133,9 @@ def main():
                         f"Monitoring {trade['action']} @ ${live_price} (TP: ${trade['tp']} | SL: ${trade['sl']})",
                     )
             else:
-                max_trades = int(state.get("max_daily_trades", 3))
                 if state.get("daily_trade_count", 0) >= max_trades:
-                    add_log(state, f"📌 Daily limit ({max_trades} trades) poori ho chuki hai.")
+                    state["bot_running"] = False
+                    add_log(state, f"🛑 Daily limit ({max_trades}) complete—bot auto-stopped.")
                 elif not gemini_key:
                     add_log(state, "⚠️ GEMINI_API_KEY secret set nahi hai.")
                 else:
