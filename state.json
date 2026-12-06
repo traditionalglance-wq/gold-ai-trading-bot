@@ -1,0 +1,11 @@
+{
+  "balance": 10000.0,
+  "active_trade": null,
+  "trade_history": [],
+  "bot_running": true,
+  "lot_size": 0.3,
+  "max_daily_trades": 3,
+  "daily_trade_date": "2026-12-06",
+  "daily_trade_count": 0,
+  "logs": []
+}
