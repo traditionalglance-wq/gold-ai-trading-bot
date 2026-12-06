@@ -4,7 +4,7 @@ import pandas as pd
 import smtplib
 from email.mime.text import MIMEText
 from google import genai
-from github import Github
+from github import Github, Auth
 import json
 import time
 from datetime import datetime
@@ -29,7 +29,7 @@ def get_gh_file():
     repo_name = st.secrets.get("GITHUB_REPO", "traditionalglance-wq/gold-ai-trading-bot").strip()
     if not gh_pat:
         return None, None, None
-    gh = Github(gh_pat)
+    gh = Github(auth=Auth.Token(gh_pat))
     repo = gh.get_repo(repo_name)
     content = repo.get_contents("state.json", ref="main")
     return repo, content, json.loads(content.decoded_content.decode("utf-8"))
