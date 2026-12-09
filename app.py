@@ -1166,7 +1166,7 @@ if state.get("bot_running") and live_price and gemini_key and df is not None:
                 else (trade["entry"] - live_price) * trade["qty"]
             )
             pnl = round(pnl, 2)
-            state["balance"] = round(state.get("balance", 100.0) + pnl, 2)
+            state["balance"] = round(state.get("balance", 10000.0) + pnl, 2)
             label = "TAKE PROFIT HIT ✅" if hit_tp else "STOP LOSS HIT 🛑"
             trade["exit"] = live_price
             trade["pnl"] = pnl
