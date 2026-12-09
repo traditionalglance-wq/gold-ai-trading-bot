@@ -135,7 +135,7 @@ def ask_gemini_decision(api_key, df, current_price):
         "reason": "Short clear explanation"
     }}
     """
-    resp = client.models.generate_content(model="gemini-2.5-flash", contents=prompt)
+    resp = client.models.generate_content(model="gemini-3.5-flash-lite", contents=prompt)
     text = resp.text.strip().replace("```json", "").replace("```", "").strip()
     return json.loads(text)
 
