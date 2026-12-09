@@ -320,7 +320,7 @@ if state.get("bot_running") and live_price and gemini_key:
                 reason = decision.get("reason", "")
                 add_log(state, f"🧠 AI: {action} ({conf}%) - {reason}")
                 changed = True
-                if action in ["BUY", "SELL"] and conf >= 70:
+                if action in ["BUY", "SELL"] and conf >= 40:
                     tp = round(float(decision["take_profit"]), 2)
                     sl = round(float(decision["stop_loss"]), 2)
                     state["active_trade"] = {
