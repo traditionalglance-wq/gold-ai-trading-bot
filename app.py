@@ -12,6 +12,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 PKT = ZoneInfo("Asia/Karachi")
+UTC = ZoneInfo("UTC")
 
 st.set_page_config(page_title="Gold AI Auto-Trader SaaS", page_icon="🪙", layout="wide")
 
@@ -30,6 +31,10 @@ DEFAULT_STATE = {
 
 def now_pkt_str(fmt="%Y-%m-%d %H:%M:%S"):
     return datetime.now(PKT).strftime(fmt)
+
+
+def now_utc_str(fmt="%Y-%m-%d %H:%M:%S"):
+    return datetime.now(UTC).strftime(fmt)
 
 
 def get_gh_file():
@@ -86,7 +91,8 @@ def save_state(state):
 
 def add_log(state, msg):
     ts = now_pkt_str("%H:%M:%S")
-    state.setdefault("logs", []).insert(0, f"[{ts} PKT] {msg}")
+    ts_utc = now_utc_str("%H:%M")
+    state.setdefault("logs", []).insert(0, f"[{ts} PKT / {ts_utc} UTC] {msg}")
     state["logs"] = state["logs"][:50]
 
 
@@ -127,21 +133,17 @@ def fetch_symbol_df(symbol):
     return df, current_price
 
 
-def get_gold_data(primary_symbol="GC=F"):
-    secondary_symbol = "XAUUSD=X" if primary_symbol == "GC=F" else "GC=F"
-    df_primary, price_primary = fetch_symbol_df(primary_symbol)
-    df_secondary, price_secondary = fetch_symbol_df(secondary_symbol)
+def get_gold_data(selected_symbol="GC=F"):
+    other_symbol = "XAUUSD=X" if selected_symbol == "GC=F" else "GC=F"
+    df_selected, price_selected = fetch_symbol_df(selected_symbol)
+    _, price_other = fetch_symbol_df(other_symbol)
 
-    active_symbol = primary_symbol
-    active_df = df_primary
-    active_price = price_primary
+    if selected_symbol == "GC=F":
+        gc_price, xau_price = price_selected, price_other
+    else:
+        xau_price, gc_price = price_selected, price_other
 
-    if active_df is None or active_price is None:
-        active_symbol = secondary_symbol
-        active_df = df_secondary
-        active_price = price_secondary
-
-    return active_df, active_price, active_symbol, price_primary, price_secondary
+    return df_selected, price_selected, selected_symbol, gc_price, xau_price
 
 
 def calc_tp_sl(action, entry_price, tp_pct=2.0, sl_pct=1.0):
@@ -158,12 +160,13 @@ def ask_gemini_decision(api_key, df, current_price, symbol):
     client = genai.Client(api_key=api_key)
     recent_df = df[["Close", "RSI", "EMA_9", "EMA_21"]].tail(6).copy()
     recent_df["time_pkt"] = recent_df.index.strftime("%Y-%m-%d %H:%M")
+    recent_df["time_utc"] = recent_df.index.tz_convert(UTC).strftime("%H:%M")
     recent = recent_df.to_dict(orient="records")
 
     prompt = f"""
     You are an expert Gold ({symbol}) algorithmic trader.
     Current Gold Price ({symbol}): ${current_price}
-    Recent 5-min candles in PKT with RSI, EMA_9, EMA_21: {json.dumps(recent)}
+    Recent 5-min candles with RSI, EMA_9, EMA_21: {json.dumps(recent)}
 
     Analyze momentum and trend. Decide whether to BUY, SELL, or HOLD.
     Only choose BUY or SELL if there is a clear momentum/trend setup; otherwise HOLD.
@@ -204,12 +207,14 @@ with st.sidebar:
         value=float(state.get("lot_size", 0.3)),
         step=0.1,
     )
-    max_daily_trades = st.number_input(
-        "Aaj Kitni Trades Leni Hain? (Max Trades Per Day)",
-        min_value=1,
-        max_value=20,
-        value=int(state.get("max_daily_trades", 3)),
-        step=1,
+    max_daily_trades = int(
+        st.number_input(
+            "Aaj Kitni Trades Leni Hain? (Max 20)",
+            min_value=1,
+            max_value=20,
+            value=int(state.get("max_daily_trades", 3)),
+            step=1,
+        )
     )
     tp_pct = st.number_input("Take Profit (%)", min_value=0.1, max_value=20.0, value=2.0, step=0.1)
     sl_pct = st.number_input("Stop Loss (%)", min_value=0.1, max_value=20.0, value=1.0, step=0.1)
@@ -217,57 +222,61 @@ with st.sidebar:
 
     if st.button("💾 Save Settings to state.json", use_container_width=True):
         state["lot_size"] = float(lot_size)
-        state["max_daily_trades"] = int(max_daily_trades)
-        if state.get("daily_trade_count", 0) >= int(max_daily_trades) and state.get("active_trade") is None:
+        state["max_daily_trades"] = max_daily_trades
+        if state.get("daily_trade_count", 0) >= max_daily_trades and state.get("active_trade") is None:
             state["bot_running"] = False
         add_log(
             state,
-            f"Settings saved: Qty={lot_size} oz, DailyTarget={int(max_daily_trades)} trades, TP={tp_pct}%, SL={sl_pct}%",
+            f"Settings saved: Feed={data_feed}, Qty={lot_size} oz, DailyTarget={max_daily_trades:02d} (Max 20), TP={tp_pct}%, SL={sl_pct}%",
         )
         save_state(state)
         st.success("Saved!")
         st.rerun()
 
-st.title("🪙 Gold AI Autonomous Trading Dashboard (PKT)")
-st.caption("Candlestick Chart (PKT) + GC=F / XAUUSD=X + 2% TP / 1% SL + Custom Daily Trades Limit")
+st.title("🪙 Gold AI Autonomous Trading Dashboard")
 
 df, live_price, active_sym, gc_price, xau_price = get_gold_data(data_feed)
 total_pnl = round(sum(t.get("pnl", 0) for t in state.get("trade_history", [])), 2)
-target_trades = int(state.get("max_daily_trades", max_daily_trades))
+trades_done = int(state.get("daily_trade_count", 0))
 
-st.caption(
-    f"Active Feed: **{active_sym}** | GC=F: **${gc_price if gc_price else 'N/A'}** | "
-    f"XAUUSD=X: **${xau_price if xau_price else 'N/A'}** | Last Candle (PKT): "
-    f"**{df.index[-1].strftime('%Y-%m-%d %H:%M PKT') if df is not None and not df.empty else 'N/A'}**"
+candle_pkt = df.index[-1].strftime("%Y-%m-%d %H:%M PKT") if df is not None and not df.empty else "N/A"
+candle_utc = df.index[-1].tz_convert(UTC).strftime("%H:%M UTC") if df is not None and not df.empty else "N/A"
+
+st.markdown(
+    f"**Selected Feed:** `{active_sym}` | **GC=F:** `${gc_price if gc_price else 'N/A'}` | "
+    f"**XAUUSD=X:** `${xau_price if xau_price else 'N/A'}` | **Candle Time:** `{candle_pkt}` (TradingView/UTC: `{candle_utc}`)"
 )
 
 col1, col2, col3, col4, col5 = st.columns(5)
 with col1:
     st.metric("Virtual Balance", f"${state.get('balance', 10000.0):,.2f}")
 with col2:
-    st.metric(f"Live Gold ({active_sym})", f"${live_price:,.2f}" if live_price else "Loading...")
+    if df is not None and live_price is not None:
+        st.metric(f"Live Gold ({active_sym})", f"${live_price:,.2f}")
+    else:
+        st.metric(f"Live Gold ({active_sym})", "Unavailable")
 with col3:
     st.metric("Bot Status", "🟢 RUNNING" if state.get("bot_running") else "🔴 STOPPED")
 with col4:
     st.metric("Total Realized P&L", f"${total_pnl:,.2f}", delta=f"{total_pnl:,.2f}")
 with col5:
-    st.metric("Trades Today", f"{state.get('daily_trade_count', 0)} / {target_trades}")
+    st.metric("Trades Today", f"{trades_done:02d}")
 
 btn1, btn2, btn3, _ = st.columns([1.2, 1.2, 1.4, 3])
 with btn1:
     if st.button("▶️ Start Auto-Bot", use_container_width=True, type="primary"):
         if not gemini_key:
             st.error("Pehle Gemini API Key dalein!")
-        elif state.get("daily_trade_count", 0) >= int(max_daily_trades):
+        elif trades_done >= max_daily_trades:
             st.warning(
-                f"Aaj ki limit ({state.get('daily_trade_count', 0)}/{int(max_daily_trades)}) poori ho chuki hai. "
+                f"Aaj ki limit ({trades_done:02d} / {max_daily_trades:02d}) poori ho chuki hai. "
                 f"Mazeed trades ke liye sidebar mein 'Aaj Kitni Trades Leni Hain?' barha kar Save Settings dabayein."
             )
         else:
             state["bot_running"] = True
             state["lot_size"] = float(lot_size)
-            state["max_daily_trades"] = int(max_daily_trades)
-            add_log(state, f"🚀 Bot Started (Daily Limit: {int(max_daily_trades)} trades)")
+            state["max_daily_trades"] = max_daily_trades
+            add_log(state, f"🚀 Bot Started on {active_sym} (Daily Limit: {max_daily_trades:02d} / Max 20)")
             save_state(state)
             st.rerun()
 
@@ -286,7 +295,7 @@ st.divider()
 
 left_col, right_col = st.columns([2, 1])
 with left_col:
-    st.subheader(f"📈 {active_sym} Candlestick Chart (5m — PKT)")
+    st.subheader(f"📈 {active_sym} Candlestick Chart (5m — PKT & UTC)")
     if df is not None and not df.empty:
         plot_df = df.tail(60)
         fig = go.Figure()
@@ -317,6 +326,8 @@ with left_col:
             margin=dict(l=10, r=10, t=30, b=10),
         )
         st.plotly_chart(fig, use_container_width=True)
+    else:
+        st.info(f"{active_sym} ka data is waqt Yahoo Finance par nahi mil raha. Doosra feed option try karein.")
 
 with right_col:
     st.subheader("⚡ Active Position")
@@ -329,7 +340,7 @@ with right_col:
         )
         st.info(f"**{trade['action']}** {trade['qty']} oz @ **${trade['entry']}** ({trade.get('symbol', active_sym)})")
         st.write(f"🎯 **Take Profit (+{tp_pct}%):** ${trade['tp']} | 🛑 **Stop Loss (-{sl_pct}%):** ${trade['sl']}")
-        st.caption(f"Opened (PKT): {trade.get('opened_at', '')}")
+        st.caption(f"Opened: {trade.get('opened_at', '')}")
         st.metric("Floating P&L", f"${unrealized:,.2f}", delta=f"{unrealized:,.2f}")
         st.caption(f"AI Reason: {trade.get('reason', '')}")
 
@@ -338,20 +349,20 @@ with right_col:
             state["balance"] = round(state.get("balance", 10000.0) + pnl, 2)
             trade["exit"] = live_price
             trade["pnl"] = pnl
-            trade["closed_at"] = now_pkt_str()
+            trade["closed_at"] = f"{now_pkt_str()} PKT ({now_utc_str('%H:%M')} UTC)"
             state.setdefault("trade_history", []).insert(0, trade)
             state["active_trade"] = None
             add_log(state, f"Manual Close @ ${live_price} | P&L: ${pnl}")
-            if state.get("daily_trade_count", 0) >= int(max_daily_trades):
+            if state.get("daily_trade_count", 0) >= max_daily_trades:
                 state["bot_running"] = False
-                add_log(state, f"🛑 Daily limit ({int(max_daily_trades)}) complete—bot auto-stopped.")
+                add_log(state, f"🛑 Daily limit ({max_daily_trades:02d}) complete—bot auto-stopped.")
             save_state(state)
             send_email_alert(
                 sender_email,
                 app_password,
                 receiver_email,
                 f"Gold Trade Closed (P&L: ${pnl})",
-                f"Closed at ${live_price} (PKT: {now_pkt_str()}). P&L: ${pnl}. Balance: ${state['balance']}",
+                f"Closed at ${live_price} ({now_pkt_str()} PKT / {now_utc_str('%H:%M')} UTC). P&L: ${pnl}. Balance: ${state['balance']}",
             )
             st.rerun()
     else:
@@ -379,13 +390,13 @@ if state.get("bot_running") and live_price and gemini_key and df is not None:
             label = "TAKE PROFIT HIT ✅" if hit_tp else "STOP LOSS HIT 🛑"
             trade["exit"] = live_price
             trade["pnl"] = pnl
-            trade["closed_at"] = now_pkt_str()
+            trade["closed_at"] = f"{now_pkt_str()} PKT ({now_utc_str('%H:%M')} UTC)"
             state.setdefault("trade_history", []).insert(0, trade)
             state["active_trade"] = None
             add_log(state, f"🔔 {label} @ ${live_price} | P&L: ${pnl}")
-            if state.get("daily_trade_count", 0) >= int(max_daily_trades):
+            if state.get("daily_trade_count", 0) >= max_daily_trades:
                 state["bot_running"] = False
-                add_log(state, f"🛑 Daily limit ({int(max_daily_trades)}) complete—bot auto-stopped.")
+                add_log(state, f"🛑 Daily limit ({max_daily_trades:02d}) complete—bot auto-stopped.")
             changed = True
             save_state(state)
             send_email_alert(
@@ -393,12 +404,12 @@ if state.get("bot_running") and live_price and gemini_key and df is not None:
                 app_password,
                 receiver_email,
                 f"Gold Bot: {label} (${pnl})",
-                f"Closed at ${live_price} (PKT: {now_pkt_str()}). P&L: ${pnl}. Balance: ${state['balance']}",
+                f"Closed at ${live_price} ({now_pkt_str()} PKT / {now_utc_str('%H:%M')} UTC). P&L: ${pnl}. Balance: ${state['balance']}",
             )
     else:
-        if state.get("daily_trade_count", 0) >= int(max_daily_trades):
+        if state.get("daily_trade_count", 0) >= max_daily_trades:
             state["bot_running"] = False
-            add_log(state, f"🛑 Daily limit ({int(max_daily_trades)}) complete—bot auto-stopped.")
+            add_log(state, f"🛑 Daily limit ({max_daily_trades:02d}) complete—bot auto-stopped.")
             save_state(state)
             st.rerun()
         else:
@@ -419,12 +430,12 @@ if state.get("bot_running") and live_price and gemini_key and df is not None:
                         "sl": sl,
                         "qty": float(lot_size),
                         "reason": reason,
-                        "opened_at": now_pkt_str(),
+                        "opened_at": f"{now_pkt_str()} PKT ({now_utc_str('%H:%M')} UTC)",
                     }
                     state["daily_trade_count"] = state.get("daily_trade_count", 0) + 1
                     add_log(
                         state,
-                        f"✅ OPENED ({state['daily_trade_count']}/{int(max_daily_trades)}) {action} @ ${live_price} | TP (+{tp_pct}%): ${tp} | SL (-{sl_pct}%): ${sl}",
+                        f"✅ OPENED ({state['daily_trade_count']:02d} / Max 20) {action} @ ${live_price} | TP (+{tp_pct}%): ${tp} | SL (-{sl_pct}%): ${sl}",
                     )
                     save_state(state)
                     send_email_alert(
@@ -432,7 +443,7 @@ if state.get("bot_running") and live_price and gemini_key and df is not None:
                         app_password,
                         receiver_email,
                         f"Gold Trade Opened: {action} @ ${live_price}",
-                        f"{action} {lot_size} oz @ ${live_price} (PKT: {now_pkt_str()}), TP: ${tp}, SL: ${sl}\nReason: {reason}",
+                        f"{action} {lot_size} oz @ ${live_price} ({now_pkt_str()} PKT / {now_utc_str('%H:%M')} UTC), TP: ${tp}, SL: ${sl}\nReason: {reason}",
                     )
             except Exception as e:
                 add_log(state, f"⚠️ AI Error: {e}")
@@ -447,13 +458,13 @@ if state.get("bot_running") and live_price and gemini_key and df is not None:
 st.divider()
 hist_col, log_col = st.columns(2)
 with hist_col:
-    st.subheader("📜 Closed Trades History (PKT)")
+    st.subheader("📜 Closed Trades History")
     if state.get("trade_history"):
         st.dataframe(pd.DataFrame(state["trade_history"]), use_container_width=True)
     else:
         st.caption("Abhi tak koi trade close nahi hui.")
 
 with log_col:
-    st.subheader("🖥️ Live AI Activity Logs (PKT)")
+    st.subheader("🖥️ Live AI Activity Logs")
     for log in state.get("logs", [])[:15]:
         st.text(log)
