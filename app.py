@@ -198,7 +198,6 @@ def get_gold_data(selected_symbol="GC=F", interval="5m", td_api_key=""):
 
         return None, None, "XAUUSD=X", price_gc, price_xau_yf, True, "Is waqt kisi bhi feed se data nahi mil raha."
 
-    # Agar GC=F select kiya gaya hai
     if df_gc is not None and price_gc is not None:
         return df_gc, price_gc, "GC=F", price_gc, price_xau_yf, False, ""
 
@@ -207,6 +206,26 @@ def get_gold_data(selected_symbol="GC=F", interval="5m", td_api_key=""):
         return df_td, price_td, "XAU/USD (Twelve Data)", price_gc, price_xau_yf, True, "GC=F empty tha—Twelve Data XAU/USD show ho raha hai."
 
     return None, None, "GC=F", price_gc, price_xau_yf, True, "GC=F ka data is waqt unavailable hai."
+
+
+def parse_trade_pkt_time(ts_str):
+    if not ts_str:
+        return None
+    clean = str(ts_str).split(" PKT")[0].strip()
+    for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"):
+        try:
+            return datetime.strptime(clean, fmt).replace(tzinfo=PKT)
+        except ValueError:
+            continue
+    return None
+
+
+def snap_to_candle_time(dt_val, index_series):
+    if dt_val is None or index_series is None or len(index_series) == 0:
+        return dt_val
+    diffs = abs(index_series - dt_val)
+    nearest_idx = diffs.argmin()
+    return index_series[nearest_idx]
 
 
 def calc_tp_sl(action, entry_price, tp_pct=2.0, sl_pct=1.0):
@@ -285,6 +304,7 @@ with st.sidebar:
     )
     tp_pct = st.number_input("Take Profit (%)", min_value=0.1, max_value=20.0, value=2.0, step=0.1)
     sl_pct = st.number_input("Stop Loss (%)", min_value=0.1, max_value=20.0, value=1.0, step=0.1)
+    zoom_candles = st.checkbox("Keep Chart Focused on Candles & Entry", value=True)
     refresh_sec = st.slider("Auto-Check Interval (seconds)", 30, 300, 60)
 
     if st.button("💾 Save Settings to state.json", use_container_width=True):
@@ -384,15 +404,75 @@ with left_col:
         fig.add_trace(go.Scatter(x=plot_df.index, y=plot_df["EMA_9"], mode="lines", name="EMA 9"))
         fig.add_trace(go.Scatter(x=plot_df.index, y=plot_df["EMA_21"], mode="lines", name="EMA 21"))
 
-        active_t = state.get("active_trade")
-        if active_t:
-            fig.add_hline(y=active_t["entry"], line_dash="dash", line_color="blue", annotation_text=f"Entry ${active_t['entry']}")
-            fig.add_hline(y=active_t["tp"], line_dash="dot", line_color="green", annotation_text=f"TP ${active_t['tp']}")
-            fig.add_hline(y=active_t["sl"], line_dash="dot", line_color="red", annotation_text=f"SL ${active_t['sl']}")
+        # Past closed trade entry markers on visible candles
+        past_x, past_y, past_text = [], [], []
+        for h_trade in state.get("trade_history", [])[:15]:
+            dt_open = parse_trade_pkt_time(h_trade.get("opened_at"))
+            if dt_open is not None and plot_df.index[0] <= dt_open <= plot_df.index[-1] + pd.Timedelta(minutes=15):
+                snapped_t = snap_to_candle_time(dt_open, plot_df.index)
+                past_x.append(snapped_t)
+                past_y.append(h_trade.get("entry"))
+                past_text.append(
+                    f"Closed {h_trade.get('action')} @ ${h_trade.get('entry')} | PnL: ${h_trade.get('pnl')}"
+                )
+        if past_x:
+            fig.add_trace(
+                go.Scatter(
+                    x=past_x,
+                    y=past_y,
+                    mode="markers",
+                    name="Past Trade Entries",
+                    marker=dict(size=9, symbol="circle-open", color="purple", line=dict(width=2)),
+                    text=past_text,
+                    hoverinfo="text+y",
+                )
+            )
 
+        active_t = state.get("active_trade")
+        y_min = float(plot_df["Low"].min())
+        y_max = float(plot_df["High"].max())
+
+        if active_t:
+            entry_val = float(active_t["entry"])
+            tp_val = float(active_t["tp"])
+            sl_val = float(active_t["sl"])
+            act_name = active_t.get("action", "BUY")
+
+            dt_act = parse_trade_pkt_time(active_t.get("opened_at"))
+            marker_x = snap_to_candle_time(dt_act, plot_df.index) if dt_act else plot_df.index[-1]
+
+            fig.add_trace(
+                go.Scatter(
+                    x=[marker_x],
+                    y=[entry_val],
+                    mode="markers+text",
+                    name=f"Active {act_name} Entry",
+                    text=[f"{act_name} ${entry_val}"],
+                    textposition="top center" if act_name == "BUY" else "bottom center",
+                    marker=dict(
+                        size=13,
+                        symbol="triangle-up" if act_name == "BUY" else "triangle-down",
+                        color="blue",
+                    ),
+                )
+            )
+
+            fig.add_hline(y=entry_val, line_dash="dash", line_color="blue", annotation_text=f"Entry ${entry_val}")
+
+            if not zoom_candles:
+                fig.add_hline(y=tp_val, line_dash="dot", line_color="green", annotation_text=f"TP ${tp_val}")
+                fig.add_hline(y=sl_val, line_dash="dot", line_color="red", annotation_text=f"SL ${sl_val}")
+                y_min = min(y_min, tp_val, sl_val, entry_val)
+                y_max = max(y_max, tp_val, sl_val, entry_val)
+            else:
+                y_min = min(y_min, entry_val)
+                y_max = max(y_max, entry_val)
+
+        pad = max((y_max - y_min) * 0.08, 1.0)
         fig.update_layout(
             xaxis_title="Time (PKT)",
             yaxis_title="Price (USD)",
+            yaxis=dict(range=[y_min - pad, y_max + pad]),
             xaxis_rangeslider_visible=False,
             height=430,
             margin=dict(l=10, r=10, t=30, b=10),
