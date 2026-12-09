@@ -1,5 +1,6 @@
 import streamlit as st
 import yfinance as yf
+import requests
 import pandas as pd
 import plotly.graph_objects as go
 import smtplib
@@ -112,16 +113,7 @@ def send_email_alert(sender_email, app_password, receiver_email, subject, body):
         return False
 
 
-def fetch_symbol_df(symbol):
-    ticker = yf.Ticker(symbol)
-    df = ticker.history(period="2d", interval="5m")
-    if df is None or df.empty:
-        return None, None
-    if df.index.tzinfo is None:
-        df.index = df.index.tz_localize("UTC").tz_convert(PKT)
-    else:
-        df.index = df.index.tz_convert(PKT)
-
+def add_indicators(df):
     delta = df["Close"].diff()
     gain = (delta.where(delta > 0, 0)).rolling(window=14).mean()
     loss = (-delta.where(delta < 0, 0)).rolling(window=14).mean()
@@ -133,17 +125,88 @@ def fetch_symbol_df(symbol):
     return df, current_price
 
 
-def get_gold_data(selected_symbol="GC=F"):
-    other_symbol = "XAUUSD=X" if selected_symbol == "GC=F" else "GC=F"
-    df_selected, price_selected = fetch_symbol_df(selected_symbol)
-    _, price_other = fetch_symbol_df(other_symbol)
-
-    if selected_symbol == "GC=F":
-        gc_price, xau_price = price_selected, price_other
+def fetch_symbol_df(symbol, interval="5m"):
+    period = "2d" if interval == "1m" else ("5d" if interval == "5m" else "10d")
+    ticker = yf.Ticker(symbol)
+    df = ticker.history(period=period, interval=interval)
+    if df is None or df.empty:
+        return None, None
+    if df.index.tzinfo is None:
+        df.index = df.index.tz_localize("UTC").tz_convert(PKT)
     else:
-        xau_price, gc_price = price_selected, price_other
+        df.index = df.index.tz_convert(PKT)
+    return add_indicators(df)
 
-    return df_selected, price_selected, selected_symbol, gc_price, xau_price
+
+def fetch_twelvedata_df(api_key, interval="5m", outputsize=80):
+    if not api_key or not api_key.strip():
+        return None, None
+    td_interval = {"1m": "1min", "5m": "5min", "15m": "15min"}.get(interval, "5min")
+    try:
+        resp = requests.get(
+            "https://api.twelvedata.com/time_series",
+            params={
+                "symbol": "XAU/USD",
+                "interval": td_interval,
+                "outputsize": outputsize,
+                "apikey": api_key.strip(),
+            },
+            timeout=15,
+        )
+        data = resp.json()
+        values = data.get("values")
+        if not values:
+            return None, None
+
+        df = pd.DataFrame(values)
+        df["datetime"] = pd.to_datetime(df["datetime"], utc=True).dt.tz_convert(PKT)
+        df = df.sort_values("datetime").set_index("datetime")
+        for col in ["open", "high", "low", "close"]:
+            df[col] = df[col].astype(float)
+
+        df.rename(
+            columns={"open": "Open", "high": "High", "low": "Low", "close": "Close"},
+            inplace=True,
+        )
+        return add_indicators(df)
+    except Exception:
+        return None, None
+
+
+def get_gold_data(selected_symbol="GC=F", interval="5m", td_api_key=""):
+    df_gc, price_gc = fetch_symbol_df("GC=F", interval=interval)
+    _, price_xau_yf = fetch_symbol_df("XAUUSD=X", interval=interval)
+
+    used_fallback = False
+    source_note = ""
+
+    if selected_symbol == "XAUUSD=X":
+        df_td, price_td = fetch_twelvedata_df(td_api_key, interval=interval)
+        if df_td is not None and price_td is not None:
+            return df_td, price_td, "XAU/USD (Twelve Data)", price_gc, price_td, False, ""
+
+        df_xau, price_xau = fetch_symbol_df("XAUUSD=X", interval=interval)
+        if df_xau is not None and price_xau is not None:
+            used_fallback = True
+            source_note = "Twelve Data XAU/USD unavailable—yfinance XAUUSD=X show ho raha hai."
+            return df_xau, price_xau, "XAUUSD=X", price_gc, price_xau, used_fallback, source_note
+
+        if df_gc is not None and price_gc is not None:
+            used_fallback = True
+            source_note = "XAU/USD ka data nahi mila—GC=F fallback show ho raha hai."
+            return df_gc, price_gc, "GC=F", price_gc, price_xau_yf, used_fallback, source_note
+
+        return None, None, "XAUUSD=X", price_gc, price_xau_yf, True, "Is waqt kisi bhi feed se data nahi mil raha."
+
+    # Agar GC=F select kiya gaya hai
+    if df_gc is not None and price_gc is not None:
+        return df_gc, price_gc, "GC=F", price_gc, price_xau_yf, False, ""
+
+    df_td, price_td = fetch_twelvedata_df(td_api_key, interval=interval)
+    if df_td is not None and price_td is not None:
+        return df_td, price_td, "XAU/USD (Twelve Data)", price_gc, price_xau_yf, True, "GC=F empty tha—Twelve Data XAU/USD show ho raha hai."
+
+    return None, None, "GC=F", price_gc, price_xau_yf, True, "GC=F ka data is waqt unavailable hai."
 
 
 def calc_tp_sl(action, entry_price, tp_pct=2.0, sl_pct=1.0):
@@ -156,7 +219,7 @@ def calc_tp_sl(action, entry_price, tp_pct=2.0, sl_pct=1.0):
     return tp, sl
 
 
-def ask_gemini_decision(api_key, df, current_price, symbol):
+def ask_gemini_decision(api_key, df, current_price, symbol, interval):
     client = genai.Client(api_key=api_key)
     recent_df = df[["Close", "RSI", "EMA_9", "EMA_21"]].tail(6).copy()
     recent_df["time_pkt"] = recent_df.index.strftime("%Y-%m-%d %H:%M")
@@ -164,9 +227,9 @@ def ask_gemini_decision(api_key, df, current_price, symbol):
     recent = recent_df.to_dict(orient="records")
 
     prompt = f"""
-    You are an expert Gold ({symbol}) algorithmic trader.
+    You are an expert Gold ({symbol}) algorithmic trader on the {interval} timeframe.
     Current Gold Price ({symbol}): ${current_price}
-    Recent 5-min candles with RSI, EMA_9, EMA_21: {json.dumps(recent)}
+    Recent {interval} candles with RSI, EMA_9, EMA_21: {json.dumps(recent)}
 
     Analyze momentum and trend. Decide whether to BUY, SELL, or HOLD.
     Only choose BUY or SELL if there is a clear momentum/trend setup; otherwise HOLD.
@@ -193,6 +256,9 @@ with st.sidebar:
     default_gemini = st.secrets.get("GEMINI_API_KEY", "")
     gemini_key = st.text_input("Gemini API Key", value=default_gemini, type="password")
 
+    default_td_key = st.secrets.get("TWELVE_DATA_API_KEY", "")
+    td_api_key = st.text_input("Twelve Data API Key (XAU/USD)", value=default_td_key, type="password")
+
     st.subheader("📧 Gmail Alert Setup")
     sender_email = st.text_input("Your Gmail Address")
     app_password = st.text_input("Gmail App Password (16-digit)", type="password")
@@ -200,6 +266,7 @@ with st.sidebar:
 
     st.subheader("⚙️ Trade & Data Settings")
     data_feed = st.selectbox("Primary Gold Feed", ["GC=F", "XAUUSD=X"], index=0)
+    timeframe = st.selectbox("Timeframe", ["1m", "5m", "15m"], index=1)
     lot_size = st.number_input(
         "Trade Quantity (oz)",
         min_value=0.1,
@@ -227,7 +294,7 @@ with st.sidebar:
             state["bot_running"] = False
         add_log(
             state,
-            f"Settings saved: Feed={data_feed}, Qty={lot_size} oz, DailyTarget={max_daily_trades:02d} (Max 20), TP={tp_pct}%, SL={sl_pct}%",
+            f"Settings saved: Feed={data_feed}, TF={timeframe}, Qty={lot_size} oz, DailyTarget={max_daily_trades:02d} (Max 20), TP={tp_pct}%, SL={sl_pct}%",
         )
         save_state(state)
         st.success("Saved!")
@@ -235,16 +302,21 @@ with st.sidebar:
 
 st.title("🪙 Gold AI Autonomous Trading Dashboard")
 
-df, live_price, active_sym, gc_price, xau_price = get_gold_data(data_feed)
+df, live_price, active_sym, gc_price, xau_price, used_fallback, source_note = get_gold_data(
+    data_feed, timeframe, td_api_key
+)
 total_pnl = round(sum(t.get("pnl", 0) for t in state.get("trade_history", [])), 2)
 trades_done = int(state.get("daily_trade_count", 0))
 
 candle_pkt = df.index[-1].strftime("%Y-%m-%d %H:%M PKT") if df is not None and not df.empty else "N/A"
 candle_utc = df.index[-1].tz_convert(UTC).strftime("%H:%M UTC") if df is not None and not df.empty else "N/A"
 
+if used_fallback and source_note:
+    st.caption(source_note)
+
 st.markdown(
-    f"**Selected Feed:** `{active_sym}` | **GC=F:** `${gc_price if gc_price else 'N/A'}` | "
-    f"**XAUUSD=X:** `${xau_price if xau_price else 'N/A'}` | **Candle Time:** `{candle_pkt}` (TradingView/UTC: `{candle_utc}`)"
+    f"**Active Feed:** `{active_sym}` (`{timeframe}`) | **GC=F:** `${gc_price if gc_price else 'N/A'}` | "
+    f"**XAU/USD:** `${xau_price if xau_price else 'N/A'}` | **Candle Time:** `{candle_pkt}` (TradingView/UTC: `{candle_utc}`)"
 )
 
 col1, col2, col3, col4, col5 = st.columns(5)
@@ -276,7 +348,7 @@ with btn1:
             state["bot_running"] = True
             state["lot_size"] = float(lot_size)
             state["max_daily_trades"] = max_daily_trades
-            add_log(state, f"🚀 Bot Started on {active_sym} (Daily Limit: {max_daily_trades:02d} / Max 20)")
+            add_log(state, f"🚀 Bot Started on {active_sym} [{timeframe}] (Daily Limit: {max_daily_trades:02d} / Max 20)")
             save_state(state)
             st.rerun()
 
@@ -295,7 +367,7 @@ st.divider()
 
 left_col, right_col = st.columns([2, 1])
 with left_col:
-    st.subheader(f"📈 {active_sym} Candlestick Chart (5m — PKT & UTC)")
+    st.subheader(f"📈 {active_sym} Candlestick Chart ({timeframe} — PKT & UTC)")
     if df is not None and not df.empty:
         plot_df = df.tail(60)
         fig = go.Figure()
@@ -327,7 +399,7 @@ with left_col:
         )
         st.plotly_chart(fig, use_container_width=True)
     else:
-        st.info(f"{active_sym} ka data is waqt Yahoo Finance par nahi mil raha. Doosra feed option try karein.")
+        st.info(f"{timeframe} ka data is waqt nahi mil raha. Doosra timeframe ya feed try karein.")
 
 with right_col:
     st.subheader("⚡ Active Position")
@@ -414,17 +486,18 @@ if state.get("bot_running") and live_price and gemini_key and df is not None:
             st.rerun()
         else:
             try:
-                decision = ask_gemini_decision(gemini_key, df, live_price, active_sym)
+                decision = ask_gemini_decision(gemini_key, df, live_price, active_sym, timeframe)
                 action = decision.get("action", "HOLD").upper()
                 conf = decision.get("confidence", 0)
                 reason = decision.get("reason", "")
-                add_log(state, f"🧠 AI ({active_sym}): {action} ({conf}%) - {reason}")
+                add_log(state, f"🧠 AI ({active_sym}/{timeframe}): {action} ({conf}%) - {reason}")
                 changed = True
-                if action in ["BUY", "SELL"] and conf >= 50:
+                if action in ["BUY", "SELL"] and conf >= 70:
                     tp, sl = calc_tp_sl(action, live_price, tp_pct=float(tp_pct), sl_pct=float(sl_pct))
                     state["active_trade"] = {
                         "action": action,
                         "symbol": active_sym,
+                        "timeframe": timeframe,
                         "entry": live_price,
                         "tp": tp,
                         "sl": sl,
