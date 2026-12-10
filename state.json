@@ -1,17 +1,21 @@
 {
-  "balance": 129.52,
-  "active_trade": {
-    "action": "SELL",
-    "symbol": "GC=F",
-    "timeframe": "5m",
-    "entry": 3756.9,
-    "tp": 3681.76,
-    "sl": 3794.47,
-    "qty": 1.0,
-    "reason": "Price remains in a clear short-term downtrend below both EMA_9 and EMA_21, with EMA_9 positioned below EMA_21 and recent bearish rejection candles.",
-    "opened_at": "2026-12-10 21:55:21 PKT (16:55 UTC)"
-  },
+  "balance": 150.23,
+  "active_trade": null,
   "trade_history": [
+    {
+      "action": "SELL",
+      "symbol": "GC=F",
+      "timeframe": "5m",
+      "entry": 3756.9,
+      "tp": 3681.76,
+      "sl": 3794.47,
+      "qty": 1.0,
+      "reason": "Price remains in a clear short-term downtrend below both EMA_9 and EMA_21, with EMA_9 positioned below EMA_21 and recent bearish rejection candles.",
+      "opened_at": "2026-12-10 21:55:21 PKT (16:55 UTC)",
+      "exit": 3736.19,
+      "pnl": 20.71,
+      "closed_at": "2026-12-10 21:55:47 PKT (16:55 UTC)"
+    },
     {
       "action": "SELL",
       "symbol": "GC=F",
@@ -111,6 +115,7 @@
   "daily_trade_date": "2026-12-10",
   "daily_trade_count": 4,
   "logs": [
+    "[21:55:47 PKT / 16:55 UTC] Manual Close @ $3736.19 | P&L: $20.71",
     "[21:55:21 PKT / 16:55 UTC] \u2705 OPENED (04 / Max 20) SELL @ $3756.9 | TP (+2.0%): $3681.76 | SL (-1.0%): $3794.47",
     "[21:55:21 PKT / 16:55 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (78%) - Price remains in a clear short-term downtrend below both EMA_9 and EMA_21, with EMA_9 positioned below EMA_21 and recent bearish rejection candles.",
     "[21:55:17 PKT / 16:55 UTC] Manual Close @ $3756.9 | P&L: $3.2",
@@ -159,7 +164,6 @@
     "[15:05:27] \ud83e\udde0 AI: HOLD (60%) - Price is consolidating near recent highs following a pullback from 3818.69. RSI is neutral around 61.6 and EMAs show a slowing bullish momentum without a clean trigger setup.",
     "[15:05:10] \ud83d\udd14 TAKE PROFIT HIT \u2705 @ $3817.2 | P&L: $5.1",
     "[12:58:27] \u2705 OPENED (2/3) BUY @ $3800.2 | TP: $3807.2 | SL: $3795.2",
-    "[12:58:27] \ud83e\udde0 AI: BUY (75%) - Price crossed above both EMA 9 and EMA 21 with RSI recovering from oversold levels towards neutral, indicating a short-term bullish momentum shift.",
-    "[12:57:43] \ud83e\udde0 AI: HOLD (50%) - Price is consolidating tightly between the EMA 9 and EMA 21 with RSI hovering near neutral levels (44-53), indicating a lack of clear directional momentum."
+    "[12:58:27] \ud83e\udde0 AI: BUY (75%) - Price crossed above both EMA 9 and EMA 21 with RSI recovering from oversold levels towards neutral, indicating a short-term bullish momentum shift."
   ]
 }
