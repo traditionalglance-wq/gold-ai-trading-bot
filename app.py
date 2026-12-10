@@ -18,7 +18,7 @@ UTC = ZoneInfo("UTC")
 st.set_page_config(page_title="Gold AI Auto-Trader SaaS", page_icon="🪙", layout="wide")
 
 DEFAULT_STATE = {
-    "balance": 10000.0,
+    "balance": 100.0,
     "active_trade": None,
     "trade_history": [],
     "bot_running": False,
@@ -341,7 +341,7 @@ st.markdown(
 
 col1, col2, col3, col4, col5 = st.columns(5)
 with col1:
-    st.metric("Virtual Balance", f"${state.get('balance', 10000.0):,.2f}")
+    st.metric("Virtual Balance", f"${state.get('balance', 100.0):,.2f}")
 with col2:
     if df is not None and live_price is not None:
         st.metric(f"Live Gold ({active_sym})", f"${live_price:,.2f}")
