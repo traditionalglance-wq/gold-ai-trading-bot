@@ -320,6 +320,13 @@ with st.sidebar:
         st.success("Saved!")
         st.rerun()
 
+    if st.button("💵 Reset Balance to $100", use_container_width=True):
+        state["balance"] = 100.0
+        add_log(state, "Balance reset to $100.00")
+        save_state(state)
+        st.success("Balance $100.00 set!")
+        st.rerun()
+
 st.title("🪙 Gold AI Autonomous Trading Dashboard")
 
 df, live_price, active_sym, gc_price, xau_price, used_fallback, source_note = get_gold_data(
@@ -447,7 +454,6 @@ with left_col:
             if same_feed and dt_act is not None and plot_df.index[0] <= dt_act <= plot_df.index[-1] + pd.Timedelta(minutes=15):
                 marker_x = snap_to_candle_time(dt_act, plot_df.index)
                 candle_row = plot_df.loc[marker_x]
-                # Agar entry us candle ki range se bohat door hai (jaise feed farq ki wajah se), toh candle price par align karein
                 if candle_row["Low"] - 5.0 <= entry_val <= candle_row["High"] + 5.0:
                     marker_y = entry_val
                 else:
@@ -513,7 +519,7 @@ with right_col:
 
         if st.button("Close Trade Manually"):
             pnl = pnl_val
-            state["balance"] = round(state.get("balance", 10000.0) + pnl, 2)
+            state["balance"] = round(state.get("balance", 100.0) + pnl, 2)
             trade["exit"] = live_price
             trade["pnl"] = pnl
             trade["closed_at"] = f"{now_pkt_str()} PKT ({now_utc_str('%H:%M')} UTC)"
