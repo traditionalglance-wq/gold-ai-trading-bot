@@ -437,27 +437,39 @@ with left_col:
             tp_val = float(active_t["tp"])
             sl_val = float(active_t["sl"])
             act_name = active_t.get("action", "BUY")
+            trade_sym = active_t.get("symbol", "")
 
             dt_act = parse_trade_pkt_time(active_t.get("opened_at"))
-            marker_x = snap_to_candle_time(dt_act, plot_df.index) if dt_act else plot_df.index[-1]
-
-            fig.add_trace(
-                go.Scatter(
-                    x=[marker_x],
-                    y=[entry_val],
-                    mode="markers+text",
-                    name=f"Active {act_name} Entry",
-                    text=[f"{act_name} ${entry_val}"],
-                    textposition="top center" if act_name == "BUY" else "bottom center",
-                    marker=dict(
-                        size=13,
-                        symbol="triangle-up" if act_name == "BUY" else "triangle-down",
-                        color="blue",
-                    ),
-                )
+            same_feed = (trade_sym == active_sym) or (
+                "XAU" in trade_sym and "XAU" in active_sym
             )
 
-            fig.add_hline(y=entry_val, line_dash="dash", line_color="blue", annotation_text=f"Entry ${entry_val}")
+            if same_feed and dt_act is not None and plot_df.index[0] <= dt_act <= plot_df.index[-1] + pd.Timedelta(minutes=15):
+                marker_x = snap_to_candle_time(dt_act, plot_df.index)
+                candle_row = plot_df.loc[marker_x]
+                # Agar entry us candle ki range se bohat door hai (jaise feed farq ki wajah se), toh candle price par align karein
+                if candle_row["Low"] - 5.0 <= entry_val <= candle_row["High"] + 5.0:
+                    marker_y = entry_val
+                else:
+                    marker_y = float(candle_row["Close"])
+
+                fig.add_trace(
+                    go.Scatter(
+                        x=[marker_x],
+                        y=[marker_y],
+                        mode="markers+text",
+                        name=f"Active {act_name} Entry",
+                        text=[f"{act_name} ${entry_val}"],
+                        textposition="top center" if act_name == "BUY" else "bottom center",
+                        marker=dict(
+                            size=13,
+                            symbol="triangle-up" if act_name == "BUY" else "triangle-down",
+                            color="blue",
+                        ),
+                    )
+                )
+
+            fig.add_hline(y=entry_val, line_dash="dash", line_color="blue", annotation_text=f"Entry ${entry_val} ({trade_sym})")
 
             if not zoom_candles:
                 fig.add_hline(y=tp_val, line_dash="dot", line_color="green", annotation_text=f"TP ${tp_val}")
@@ -541,7 +553,7 @@ if state.get("bot_running") and live_price and gemini_key and df is not None:
                 else (trade["entry"] - live_price) * trade["qty"]
             )
             pnl = round(pnl, 2)
-            state["balance"] = round(state.get("balance", 10000.0) + pnl, 2)
+            state["balance"] = round(state.get("balance", 100.0) + pnl, 2)
             label = "TAKE PROFIT HIT ✅" if hit_tp else "STOP LOSS HIT 🛑"
             trade["exit"] = live_price
             trade["pnl"] = pnl
