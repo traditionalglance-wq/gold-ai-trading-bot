@@ -1,17 +1,21 @@
 {
-  "balance": 126.32,
-  "active_trade": {
-    "action": "SELL",
-    "symbol": "GC=F",
-    "timeframe": "5m",
-    "entry": 3760.1,
-    "tp": 3684.9,
-    "sl": 3797.7,
-    "qty": 1.0,
-    "reason": "Strong downward trend with price consistently trading below both EMA_9 and EMA_21, supported by a recent sharp impulsive drop.",
-    "opened_at": "2026-12-10 21:54:59 PKT (16:54 UTC)"
-  },
+  "balance": 129.52,
+  "active_trade": null,
   "trade_history": [
+    {
+      "action": "SELL",
+      "symbol": "GC=F",
+      "timeframe": "5m",
+      "entry": 3760.1,
+      "tp": 3684.9,
+      "sl": 3797.7,
+      "qty": 1.0,
+      "reason": "Strong downward trend with price consistently trading below both EMA_9 and EMA_21, supported by a recent sharp impulsive drop.",
+      "opened_at": "2026-12-10 21:54:59 PKT (16:54 UTC)",
+      "exit": 3756.9,
+      "pnl": 3.2,
+      "closed_at": "2026-12-10 21:55:17 PKT (16:55 UTC)"
+    },
     {
       "action": "SELL",
       "symbol": "GC=F",
@@ -97,6 +101,7 @@
   "daily_trade_date": "2026-12-10",
   "daily_trade_count": 3,
   "logs": [
+    "[21:55:17 PKT / 16:55 UTC] Manual Close @ $3756.9 | P&L: $3.2",
     "[21:54:59 PKT / 16:54 UTC] \u2705 OPENED (03 / Max 20) SELL @ $3760.1 | TP (+2.0%): $3684.9 | SL (-1.0%): $3797.7",
     "[21:54:59 PKT / 16:54 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Strong downward trend with price consistently trading below both EMA_9 and EMA_21, supported by a recent sharp impulsive drop.",
     "[21:54:52 PKT / 16:54 UTC] Manual Close @ $3734.48 | P&L: $26.32",
@@ -145,7 +150,6 @@
     "[12:58:27] \ud83e\udde0 AI: BUY (75%) - Price crossed above both EMA 9 and EMA 21 with RSI recovering from oversold levels towards neutral, indicating a short-term bullish momentum shift.",
     "[12:57:43] \ud83e\udde0 AI: HOLD (50%) - Price is consolidating tightly between the EMA 9 and EMA 21 with RSI hovering near neutral levels (44-53), indicating a lack of clear directional momentum.",
     "[2026-12-09 12:57:30] \ud83d\udd14 STOP LOSS HIT \ud83d\uded1 @ $3798.5 | P&L: $-2.1",
-    "[09:47:28] \u2705 OPENED (1/3) BUY @ $3805.5 | TP: $3812.5 | SL: $3799.5",
-    "[09:47:28] \ud83e\udde0 AI: BUY (75%) - Strong bullish trend with Price remaining consistently above both EMA_9 and EMA_21, supported by rising momentum."
+    "[09:47:28] \u2705 OPENED (1/3) BUY @ $3805.5 | TP: $3812.5 | SL: $3799.5"
   ]
 }
