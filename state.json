@@ -1,6 +1,16 @@
 {
   "balance": 100.0,
-  "active_trade": null,
+  "active_trade": {
+    "action": "SELL",
+    "symbol": "GC=F",
+    "timeframe": "5m",
+    "entry": 3760.8,
+    "tp": 3685.58,
+    "sl": 3798.41,
+    "qty": 1.0,
+    "reason": "Price is below both EMA_9 and EMA_21 in a clear downtrend after failing to hold above the short-term recovery, with recent impulsive bearish candle down to 3760.8.",
+    "opened_at": "2026-12-10 21:34:48 PKT (16:34 UTC)"
+  },
   "trade_history": [
     {
       "action": "BUY",
@@ -71,8 +81,10 @@
   "lot_size": 1.0,
   "max_daily_trades": 6,
   "daily_trade_date": "2026-12-10",
-  "daily_trade_count": 1,
+  "daily_trade_count": 2,
   "logs": [
+    "[21:34:48 PKT / 16:34 UTC] \u2705 OPENED (02 / Max 20) SELL @ $3760.8 | TP (+2.0%): $3685.58 | SL (-1.0%): $3798.41",
+    "[21:34:48 PKT / 16:34 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Price is below both EMA_9 and EMA_21 in a clear downtrend after failing to hold above the short-term recovery, with recent impulsive bearish candle down to 3760.8.",
     "[16:43:15 PKT / 11:43 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price remains in a strong uptrend above both EMAs, but RSI is elevated near overbought levels (>70), suggesting potential consolidation before the next clear entry.",
     "[16:42:40 PKT / 11:42 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price remains above EMA 9 and EMA 21 showing an overall uptrend, but RSI is pulling back from overbought levels (72.6-69.6) after reaching a local high, suggesting short-term consolidation before the next directional move.",
     "[16:42:35 PKT / 11:42 UTC] Settings saved: Feed=GC=F, TF=5m, Qty=1.0 oz, DailyTarget=06 (Max 20), TP=0.5%, SL=0.25%",
@@ -120,8 +132,6 @@
     "[09:47:28] \ud83e\udde0 AI: BUY (75%) - Strong bullish trend with Price remaining consistently above both EMA_9 and EMA_21, supported by rising momentum.",
     "[09:47:00] \ud83e\udde0 AI: HOLD (60%) - Price is consolidating near recent highs with RSI fluctuating and showing overbought conditions (above 70/80), while EMAs remain bullish. Lacks a clear high-probability breakout setup at this moment.",
     "[09:45:56] \ud83e\udde0 AI: HOLD (60%) - Price remains above EMA 9 and 21 indicating a bullish trend, but RSI is high (near 80) and showing minor pullback from local highs, suggesting a lack of an immediate high-probability entry point.",
-    "[09:45:27] \u26a0\ufe0f AI Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
-    "[09:44:24] \u26a0\ufe0f AI Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
-    "[09:43:21] \u26a0\ufe0f AI Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "[09:45:27] \u26a0\ufe0f AI Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
   ]
 }
