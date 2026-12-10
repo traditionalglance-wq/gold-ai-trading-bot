@@ -73,6 +73,7 @@
   "daily_trade_date": "2026-12-10",
   "daily_trade_count": 1,
   "logs": [
+    "[16:42:35 PKT / 11:42 UTC] Settings saved: Feed=GC=F, TF=5m, Qty=1.0 oz, DailyTarget=06 (Max 20), TP=0.5%, SL=0.25%",
     "[16:42:25 PKT / 11:42 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (60%) - Price remains comfortably above EMA 9 and EMA 21 in an uptrend, but RSI is cooling off from overbought levels after a recent pullback from 3808.30. Awaiting a clearer continuation or retest signal.",
     "[16:42:20 PKT / 11:42 UTC] \ud83d\ude80 Bot Started on GC=F [5m] (Daily Limit: 06 / Max 20)",
     "[16:42:10 PKT / 11:42 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (60%) - Gold is in a strong uptrend with EMA_9 > EMA_21, but recent candles show a slight pullback from the highs (RSI dropping from 80.2 to 65.9). Await clearer continuation or test of the EMA_9 before entry.",
@@ -121,7 +122,6 @@
     "[09:44:24] \u26a0\ufe0f AI Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
     "[09:43:21] \u26a0\ufe0f AI Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
     "[09:43:17] \u26a0\ufe0f AI Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
-    "[09:42:27] \u26a0\ufe0f AI Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}",
-    "[09:42:17] \u26a0\ufe0f AI Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    "[09:42:27] \u26a0\ufe0f AI Error: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
   ]
 }
