@@ -2,14 +2,14 @@
   "balance": 126.32,
   "active_trade": {
     "action": "SELL",
-    "symbol": "XAU/USD (Twelve Data)",
+    "symbol": "GC=F",
     "timeframe": "5m",
-    "entry": 3734.48,
-    "tp": 3659.79,
-    "sl": 3771.82,
+    "entry": 3760.1,
+    "tp": 3684.9,
+    "sl": 3797.7,
     "qty": 1.0,
-    "reason": "Price remains below both the EMA_9 (3738.49) and EMA_21 (3745.28) in a clear short-term downtrend, with RSI subdued below 50, indicating continued bearish momentum.",
-    "opened_at": "2026-12-10 21:54:57 PKT (16:54 UTC)"
+    "reason": "Strong downward trend with price consistently trading below both EMA_9 and EMA_21, supported by a recent sharp impulsive drop.",
+    "opened_at": "2026-12-10 21:54:59 PKT (16:54 UTC)"
   },
   "trade_history": [
     {
@@ -97,8 +97,8 @@
   "daily_trade_date": "2026-12-10",
   "daily_trade_count": 3,
   "logs": [
-    "[21:54:57 PKT / 16:54 UTC] \u2705 OPENED (03 / Max 20) SELL @ $3734.48 | TP (+2.0%): $3659.79 | SL (-1.0%): $3771.82",
-    "[21:54:57 PKT / 16:54 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): SELL (75%) - Price remains below both the EMA_9 (3738.49) and EMA_21 (3745.28) in a clear short-term downtrend, with RSI subdued below 50, indicating continued bearish momentum.",
+    "[21:54:59 PKT / 16:54 UTC] \u2705 OPENED (03 / Max 20) SELL @ $3760.1 | TP (+2.0%): $3684.9 | SL (-1.0%): $3797.7",
+    "[21:54:59 PKT / 16:54 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Strong downward trend with price consistently trading below both EMA_9 and EMA_21, supported by a recent sharp impulsive drop.",
     "[21:54:52 PKT / 16:54 UTC] Manual Close @ $3734.48 | P&L: $26.32",
     "[21:34:48 PKT / 16:34 UTC] \u2705 OPENED (02 / Max 20) SELL @ $3760.8 | TP (+2.0%): $3685.58 | SL (-1.0%): $3798.41",
     "[21:34:48 PKT / 16:34 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Price is below both EMA_9 and EMA_21 in a clear downtrend after failing to hold above the short-term recovery, with recent impulsive bearish candle down to 3760.8.",
