@@ -4,12 +4,12 @@
     "action": "BUY",
     "symbol": "GC=F",
     "timeframe": "5m",
-    "entry": 3754.4,
-    "tp": 3829.49,
-    "sl": 3716.86,
+    "entry": 3754.6,
+    "tp": 3829.69,
+    "sl": 3717.05,
     "qty": 1.0,
-    "reason": "Strong bullish momentum on the 5m chart with price breaking above EMA_9 and EMA_21, supported by rising RSI moving from oversold to neutral territory (54.18).",
-    "opened_at": "2026-12-11 18:41:27 PKT (13:41 UTC)"
+    "reason": "Strong bullish momentum with price breaking above both EMA 9 and EMA 21, supported by RSI rising cleanly from oversold levels to 54.4.",
+    "opened_at": "2026-12-11 18:41:29 PKT (13:41 UTC)"
   },
   "trade_history": [
     {
@@ -167,8 +167,8 @@
   "daily_trade_date": "2026-12-11",
   "daily_trade_count": 3,
   "logs": [
-    "[18:41:27 PKT / 13:41 UTC] \u2705 OPENED (03 / Max 20) BUY @ $3754.4 | TP (+2.0%): $3829.49 | SL (-1.0%): $3716.86",
-    "[18:41:27 PKT / 13:41 UTC] \ud83e\udde0 AI (GC=F/5m): BUY (80%) - Strong bullish momentum on the 5m chart with price breaking above EMA_9 and EMA_21, supported by rising RSI moving from oversold to neutral territory (54.18).",
+    "[18:41:29 PKT / 13:41 UTC] \u2705 OPENED (03 / Max 20) BUY @ $3754.6 | TP (+2.0%): $3829.69 | SL (-1.0%): $3717.05",
+    "[18:41:29 PKT / 13:41 UTC] \ud83e\udde0 AI (GC=F/5m): BUY (80%) - Strong bullish momentum with price breaking above both EMA 9 and EMA 21, supported by RSI rising cleanly from oversold levels to 54.4.",
     "[18:41:19 PKT / 13:41 UTC] Manual Close @ $3754.4 | P&L: $22.0",
     "[18:10:08 PKT / 13:10 UTC] \u2705 OPENED (02 / Max 20) BUY @ $3732.4 | TP (+2.0%): $3807.05 | SL (-1.0%): $3695.08",
     "[18:10:08 PKT / 13:10 UTC] \ud83e\udde0 AI (GC=F/5m): BUY (75%) - RSI is deeply oversold at 15.72, signaling an extreme downward exhaustion setup on the 5m timeframe, presenting a high-probability mean-reversion buying opportunity.",
