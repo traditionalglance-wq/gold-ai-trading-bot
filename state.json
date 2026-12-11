@@ -122,9 +122,10 @@
   "bot_running": true,
   "lot_size": 1.0,
   "max_daily_trades": 6,
-  "daily_trade_date": "2026-12-10",
-  "daily_trade_count": 5,
+  "daily_trade_date": "2026-12-11",
+  "daily_trade_count": 0,
   "logs": [
+    "[2026-12-11 09:51:52] Monitoring SELL @ $3748.1 (TP: $3661.47 | SL: $3773.55)",
     "[2026-12-10 19:32:52] Monitoring SELL @ $3728.9 (TP: $3661.47 | SL: $3773.55)",
     "[21:55:51 PKT / 16:55 UTC] \u2705 OPENED (05 / Max 20) SELL @ $3736.19 | TP (+2.0%): $3661.47 | SL (-1.0%): $3773.55",
     "[21:55:51 PKT / 16:55 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): SELL (75%) - Price remains below both EMA_9 and EMA_21 in a clear short-term downtrend, with RSI subdued below 50.",
@@ -173,7 +174,6 @@
     "[15:18:28] \ud83d\udd14 TAKE PROFIT HIT \u2705 @ $3828.1 | P&L: $3.12",
     "[15:09:22] Settings saved: Qty=0.3 oz, MaxDaily=3",
     "[15:06:08] \u2705 OPENED (3/3) BUY @ $3817.7 | TP: $3824.7 | SL: $3812.7",
-    "[15:06:08] \ud83e\udde0 AI: BUY (75%) - Price is above both EMA_9 and EMA_21 with a bullish trend alignment, and RSI remains in healthy bullish territory around 63.",
-    "[15:05:27] \ud83e\udde0 AI: HOLD (60%) - Price is consolidating near recent highs following a pullback from 3818.69. RSI is neutral around 61.6 and EMAs show a slowing bullish momentum without a clean trigger setup."
+    "[15:06:08] \ud83e\udde0 AI: BUY (75%) - Price is above both EMA_9 and EMA_21 with a bullish trend alignment, and RSI remains in healthy bullish territory around 63."
   ]
 }
