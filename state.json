@@ -129,6 +129,7 @@
   "daily_trade_date": "2026-12-11",
   "daily_trade_count": 0,
   "logs": [
+    "[18:09:36 PKT / 13:09 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (65%) - Price is below EMAs and RSI is deeply oversold (< 15), signaling strong bearish momentum but high risk of an exhaustion bounce.",
     "[18:09:27 PKT / 13:09 UTC] Manual Close @ $3717.86 | P&L: $18.33",
     "[2026-12-11 09:51:52] Monitoring SELL @ $3748.1 (TP: $3661.47 | SL: $3773.55)",
     "[2026-12-10 19:32:52] Monitoring SELL @ $3728.9 (TP: $3661.47 | SL: $3773.55)",
@@ -177,7 +178,6 @@
     "[22:17:59 PKT / 17:17 UTC] \ud83d\ude80 Bot Started on GC=F [5m] (Daily Limit: 07 / Max 20)",
     "[15:18:28] \ud83d\uded1 Daily limit (3) complete\u2014bot auto-stopped.",
     "[15:18:28] \ud83d\udd14 TAKE PROFIT HIT \u2705 @ $3828.1 | P&L: $3.12",
-    "[15:09:22] Settings saved: Qty=0.3 oz, MaxDaily=3",
-    "[15:06:08] \u2705 OPENED (3/3) BUY @ $3817.7 | TP: $3824.7 | SL: $3812.7"
+    "[15:09:22] Settings saved: Qty=0.3 oz, MaxDaily=3"
   ]
 }
