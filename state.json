@@ -1,5 +1,5 @@
 {
-  "balance": 168.06,
+  "balance": 169.86,
   "active_trade": null,
   "trade_history": [
     {
@@ -12,9 +12,9 @@
       "qty": 1.0,
       "reason": "Strong bearish momentum with price well below both EMA_9 and EMA_21, accompanied by an oversold RSI of 17.5 pointing to intense downward pressure.",
       "opened_at": "2026-12-11 18:09:47 PKT (13:09 UTC)",
-      "exit": 3738.3,
-      "pnl": -0.5,
-      "closed_at": "2026-12-11 18:10:00 PKT (13:10 UTC)"
+      "exit": 3736.5,
+      "pnl": 1.3,
+      "closed_at": "2026-12-11 18:10:03 PKT (13:10 UTC)"
     },
     {
       "action": "SELL",
@@ -143,7 +143,7 @@
   "daily_trade_date": "2026-12-11",
   "daily_trade_count": 1,
   "logs": [
-    "[18:10:00 PKT / 13:10 UTC] Manual Close @ $3738.3 | P&L: $-0.5",
+    "[18:10:03 PKT / 13:10 UTC] Manual Close @ $3736.5 | P&L: $1.3",
     "[18:09:47 PKT / 13:09 UTC] \u2705 OPENED (01 / Max 20) SELL @ $3737.8 | TP (+2.0%): $3663.04 | SL (-1.0%): $3775.18",
     "[18:09:47 PKT / 13:09 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (85%) - Strong bearish momentum with price well below both EMA_9 and EMA_21, accompanied by an oversold RSI of 17.5 pointing to intense downward pressure.",
     "[18:09:36 PKT / 13:09 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (65%) - Price is below EMAs and RSI is deeply oversold (< 15), signaling strong bearish momentum but high risk of an exhaustion bounce.",
