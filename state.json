@@ -1,6 +1,16 @@
 {
   "balance": 168.56,
-  "active_trade": null,
+  "active_trade": {
+    "action": "SELL",
+    "symbol": "GC=F",
+    "timeframe": "5m",
+    "entry": 3737.8,
+    "tp": 3663.04,
+    "sl": 3775.18,
+    "qty": 1.0,
+    "reason": "Strong bearish momentum with price well below both EMA_9 and EMA_21, accompanied by an oversold RSI of 17.5 pointing to intense downward pressure.",
+    "opened_at": "2026-12-11 18:09:47 PKT (13:09 UTC)"
+  },
   "trade_history": [
     {
       "action": "SELL",
@@ -127,8 +137,10 @@
   "lot_size": 1.0,
   "max_daily_trades": 6,
   "daily_trade_date": "2026-12-11",
-  "daily_trade_count": 0,
+  "daily_trade_count": 1,
   "logs": [
+    "[18:09:47 PKT / 13:09 UTC] \u2705 OPENED (01 / Max 20) SELL @ $3737.8 | TP (+2.0%): $3663.04 | SL (-1.0%): $3775.18",
+    "[18:09:47 PKT / 13:09 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (85%) - Strong bearish momentum with price well below both EMA_9 and EMA_21, accompanied by an oversold RSI of 17.5 pointing to intense downward pressure.",
     "[18:09:36 PKT / 13:09 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (65%) - Price is below EMAs and RSI is deeply oversold (< 15), signaling strong bearish momentum but high risk of an exhaustion bounce.",
     "[18:09:27 PKT / 13:09 UTC] Manual Close @ $3717.86 | P&L: $18.33",
     "[2026-12-11 09:51:52] Monitoring SELL @ $3748.1 (TP: $3661.47 | SL: $3773.55)",
@@ -176,8 +188,6 @@
     "[22:19:11 PKT / 17:19 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (70%) - Strong downward momentum with price breaking below both EMA_9 and EMA_21, accompanied by RSI dropping sharply into oversold territory (29.5).",
     "[22:18:04 PKT / 17:18 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (65%) - Price is below both EMA_9 and EMA_21, EMA_9 is trending below EMA_21, and RSI has dropped to 31.26, indicating short-term bearish momentum.",
     "[22:17:59 PKT / 17:17 UTC] \ud83d\ude80 Bot Started on GC=F [5m] (Daily Limit: 07 / Max 20)",
-    "[15:18:28] \ud83d\uded1 Daily limit (3) complete\u2014bot auto-stopped.",
-    "[15:18:28] \ud83d\udd14 TAKE PROFIT HIT \u2705 @ $3828.1 | P&L: $3.12",
-    "[15:09:22] Settings saved: Qty=0.3 oz, MaxDaily=3"
+    "[15:18:28] \ud83d\uded1 Daily limit (3) complete\u2014bot auto-stopped."
   ]
 }
