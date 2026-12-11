@@ -1,6 +1,16 @@
 {
   "balance": 191.86,
-  "active_trade": null,
+  "active_trade": {
+    "action": "BUY",
+    "symbol": "GC=F",
+    "timeframe": "5m",
+    "entry": 3754.4,
+    "tp": 3829.49,
+    "sl": 3716.86,
+    "qty": 1.0,
+    "reason": "Strong bullish momentum on the 5m chart with price breaking above EMA_9 and EMA_21, supported by rising RSI moving from oversold to neutral territory (54.18).",
+    "opened_at": "2026-12-11 18:41:27 PKT (13:41 UTC)"
+  },
   "trade_history": [
     {
       "action": "BUY",
@@ -155,8 +165,10 @@
   "lot_size": 1.0,
   "max_daily_trades": 6,
   "daily_trade_date": "2026-12-11",
-  "daily_trade_count": 2,
+  "daily_trade_count": 3,
   "logs": [
+    "[18:41:27 PKT / 13:41 UTC] \u2705 OPENED (03 / Max 20) BUY @ $3754.4 | TP (+2.0%): $3829.49 | SL (-1.0%): $3716.86",
+    "[18:41:27 PKT / 13:41 UTC] \ud83e\udde0 AI (GC=F/5m): BUY (80%) - Strong bullish momentum on the 5m chart with price breaking above EMA_9 and EMA_21, supported by rising RSI moving from oversold to neutral territory (54.18).",
     "[18:41:19 PKT / 13:41 UTC] Manual Close @ $3754.4 | P&L: $22.0",
     "[18:10:08 PKT / 13:10 UTC] \u2705 OPENED (02 / Max 20) BUY @ $3732.4 | TP (+2.0%): $3807.05 | SL (-1.0%): $3695.08",
     "[18:10:08 PKT / 13:10 UTC] \ud83e\udde0 AI (GC=F/5m): BUY (75%) - RSI is deeply oversold at 15.72, signaling an extreme downward exhaustion setup on the 5m timeframe, presenting a high-probability mean-reversion buying opportunity.",
@@ -204,8 +216,6 @@
     "[16:34:44 PKT / 11:34 UTC] \u2705 OPENED (01 / Max 20) BUY @ $3808.8 | TP (+1.0%): $3846.89 | SL (-0.5%): $3789.76",
     "[16:34:44 PKT / 11:34 UTC] \ud83e\udde0 AI (GC=F/5m): BUY (80%) - Strong bullish momentum with price consistently trading above rising EMA_9 and EMA_21, supported by expanding RSI.",
     "[16:34:39 PKT / 11:34 UTC] Manual Close @ $3808.8 | P&L: $-0.12",
-    "[2026-12-10 04:02:35] Monitoring SELL @ $3804.1 (TP: $3732.23 | SL: $3846.48)",
-    "[22:54:58 PKT / 17:54 UTC] \ud83d\ude80 Bot Started on XAU/USD (Twelve Data) [5m] (Daily Limit: 07 / Max 20)",
-    "[22:19:11 PKT / 17:19 UTC] \u2705 OPENED (04 / Max 20) SELL @ $3808.4 | TP (+2.0%): $3732.23 | SL (-1.0%): $3846.48"
+    "[2026-12-10 04:02:35] Monitoring SELL @ $3804.1 (TP: $3732.23 | SL: $3846.48)"
   ]
 }
