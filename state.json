@@ -167,6 +167,7 @@
   "daily_trade_date": "2026-12-12",
   "daily_trade_count": 0,
   "logs": [
+    "[2026-12-12 17:59:05] Monitoring BUY @ $3743.7 (TP: $3829.69 | SL: $3717.05)",
     "[2026-12-12 03:00:36] Monitoring BUY @ $3753.4 (TP: $3829.69 | SL: $3717.05)",
     "[18:41:29 PKT / 13:41 UTC] \u2705 OPENED (03 / Max 20) BUY @ $3754.6 | TP (+2.0%): $3829.69 | SL (-1.0%): $3717.05",
     "[18:41:29 PKT / 13:41 UTC] \ud83e\udde0 AI (GC=F/5m): BUY (80%) - Strong bullish momentum with price breaking above both EMA 9 and EMA 21, supported by RSI rising cleanly from oversold levels to 54.4.",
@@ -215,7 +216,6 @@
     "[16:38:23 PKT / 11:38 UTC] Manual Close @ $3804.3 | P&L: $-4.5",
     "[16:38:14 PKT / 11:38 UTC] Balance reset to $100.00",
     "[16:34:44 PKT / 11:34 UTC] \u2705 OPENED (01 / Max 20) BUY @ $3808.8 | TP (+1.0%): $3846.89 | SL (-0.5%): $3789.76",
-    "[16:34:44 PKT / 11:34 UTC] \ud83e\udde0 AI (GC=F/5m): BUY (80%) - Strong bullish momentum with price consistently trading above rising EMA_9 and EMA_21, supported by expanding RSI.",
-    "[16:34:39 PKT / 11:34 UTC] Manual Close @ $3808.8 | P&L: $-0.12"
+    "[16:34:44 PKT / 11:34 UTC] \ud83e\udde0 AI (GC=F/5m): BUY (80%) - Strong bullish momentum with price consistently trading above rising EMA_9 and EMA_21, supported by expanding RSI."
   ]
 }
