@@ -1,17 +1,21 @@
 {
-  "balance": 191.86,
-  "active_trade": {
-    "action": "BUY",
-    "symbol": "GC=F",
-    "timeframe": "5m",
-    "entry": 3754.6,
-    "tp": 3829.69,
-    "sl": 3717.05,
-    "qty": 1.0,
-    "reason": "Strong bullish momentum with price breaking above both EMA 9 and EMA 21, supported by RSI rising cleanly from oversold levels to 54.4.",
-    "opened_at": "2026-12-11 18:41:29 PKT (13:41 UTC)"
-  },
+  "balance": 167.02,
+  "active_trade": null,
   "trade_history": [
+    {
+      "action": "BUY",
+      "symbol": "GC=F",
+      "timeframe": "5m",
+      "entry": 3754.6,
+      "tp": 3829.69,
+      "sl": 3717.05,
+      "qty": 1.0,
+      "reason": "Strong bullish momentum with price breaking above both EMA 9 and EMA 21, supported by RSI rising cleanly from oversold levels to 54.4.",
+      "opened_at": "2026-12-11 18:41:29 PKT (13:41 UTC)",
+      "exit": 3729.76,
+      "pnl": -24.84,
+      "closed_at": "2026-12-13 16:36:59 PKT (11:36 UTC)"
+    },
     {
       "action": "BUY",
       "symbol": "GC=F",
@@ -167,6 +171,7 @@
   "daily_trade_date": "2026-12-13",
   "daily_trade_count": 0,
   "logs": [
+    "[16:36:59 PKT / 11:36 UTC] Manual Close @ $3729.76 | P&L: $-24.84",
     "[2026-12-13 07:30:29] Monitoring BUY @ $3743.7 (TP: $3829.69 | SL: $3717.05)",
     "[2026-12-12 17:59:05] Monitoring BUY @ $3743.7 (TP: $3829.69 | SL: $3717.05)",
     "[2026-12-12 03:00:36] Monitoring BUY @ $3753.4 (TP: $3829.69 | SL: $3717.05)",
@@ -215,7 +220,6 @@
     "[16:38:54 PKT / 11:38 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price remains above EMA 9 and 21 in an established uptrend, but the recent pullback from 3808.30 and an elevated RSI near/above 70 suggests short-term consolidation before the next directional move.",
     "[16:38:27 PKT / 11:38 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price experienced a strong impulsive rally with RSI reaching overbought levels (>80), followed by a pullback candle to 3804.3. While EMAs remain bullish, momentum is cooling off; waiting for a clearer continuation pattern or pullback setup.",
     "[16:38:23 PKT / 11:38 UTC] Manual Close @ $3804.3 | P&L: $-4.5",
-    "[16:38:14 PKT / 11:38 UTC] Balance reset to $100.00",
-    "[16:34:44 PKT / 11:34 UTC] \u2705 OPENED (01 / Max 20) BUY @ $3808.8 | TP (+1.0%): $3846.89 | SL (-0.5%): $3789.76"
+    "[16:38:14 PKT / 11:38 UTC] Balance reset to $100.00"
   ]
 }
