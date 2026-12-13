@@ -199,6 +199,7 @@
   "daily_trade_date": "2026-12-13",
   "daily_trade_count": 2,
   "logs": [
+    "[16:48:26 PKT / 11:48 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is tightly consolidating around the EMA 9 and EMA 21 with RSI hovering near the 50 neutral level, lacking a clear directional momentum setup.",
     "[16:47:22 PKT / 11:47 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is tightly consolidating around the EMA 9 and EMA 21 with RSI hovering near the neutral 50 line, indicating a lack of clear trend or momentum.",
     "[16:46:18 PKT / 11:46 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is tightly consolidating near the EMAs with RSI fluctuating around the 50 neutral level, showing no clear directional momentum.",
     "[16:45:14 PKT / 11:45 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (70%) - Price is tightly consolidating around the EMA_9 and EMA_21 with flat momentum and RSI hovering near 50. No clear trend breakout.",
@@ -247,7 +248,6 @@
     "[16:42:40 PKT / 11:42 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price remains above EMA 9 and EMA 21 showing an overall uptrend, but RSI is pulling back from overbought levels (72.6-69.6) after reaching a local high, suggesting short-term consolidation before the next directional move.",
     "[16:42:35 PKT / 11:42 UTC] Settings saved: Feed=GC=F, TF=5m, Qty=1.0 oz, DailyTarget=06 (Max 20), TP=0.5%, SL=0.25%",
     "[16:42:25 PKT / 11:42 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (60%) - Price remains comfortably above EMA 9 and EMA 21 in an uptrend, but RSI is cooling off from overbought levels after a recent pullback from 3808.30. Awaiting a clearer continuation or retest signal.",
-    "[16:42:20 PKT / 11:42 UTC] \ud83d\ude80 Bot Started on GC=F [5m] (Daily Limit: 06 / Max 20)",
-    "[16:42:10 PKT / 11:42 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (60%) - Gold is in a strong uptrend with EMA_9 > EMA_21, but recent candles show a slight pullback from the highs (RSI dropping from 80.2 to 65.9). Await clearer continuation or test of the EMA_9 before entry."
+    "[16:42:20 PKT / 11:42 UTC] \ud83d\ude80 Bot Started on GC=F [5m] (Daily Limit: 06 / Max 20)"
   ]
 }
