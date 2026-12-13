@@ -199,6 +199,7 @@
   "daily_trade_date": "2026-12-13",
   "daily_trade_count": 2,
   "logs": [
+    "[16:51:45 PKT / 11:51 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Sudden sharp drop from overbought conditions to neutral RSI (50.2) breaking below EMA_9, indicating high volatility and lack of clear directional momentum.",
     "[16:51:38 PKT / 11:51 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is tightly bound around the EMA 9 and EMA 21 with RSI hovering near the 50 neutral midpoint, indicating lack of clear trend or momentum.",
     "[16:50:34 PKT / 11:50 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price is tightly consolidating around the EMA 9 and EMA 21 with RSI hovering near the neutral 50 level, showing no clear trend or momentum setup.",
     "[16:49:30 PKT / 11:49 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is tightly consolidating around the EMA 9 and EMA 21 with RSI hovering near the 50 neutral level, lacking a clear directional momentum setup.",
@@ -247,7 +248,6 @@
     "[21:54:52 PKT / 16:54 UTC] Manual Close @ $3734.48 | P&L: $26.32",
     "[21:34:48 PKT / 16:34 UTC] \u2705 OPENED (02 / Max 20) SELL @ $3760.8 | TP (+2.0%): $3685.58 | SL (-1.0%): $3798.41",
     "[21:34:48 PKT / 16:34 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Price is below both EMA_9 and EMA_21 in a clear downtrend after failing to hold above the short-term recovery, with recent impulsive bearish candle down to 3760.8.",
-    "[16:43:15 PKT / 11:43 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price remains in a strong uptrend above both EMAs, but RSI is elevated near overbought levels (>70), suggesting potential consolidation before the next clear entry.",
-    "[16:42:40 PKT / 11:42 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price remains above EMA 9 and EMA 21 showing an overall uptrend, but RSI is pulling back from overbought levels (72.6-69.6) after reaching a local high, suggesting short-term consolidation before the next directional move."
+    "[16:43:15 PKT / 11:43 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price remains in a strong uptrend above both EMAs, but RSI is elevated near overbought levels (>70), suggesting potential consolidation before the next clear entry."
   ]
 }
