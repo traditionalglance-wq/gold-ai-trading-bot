@@ -171,6 +171,7 @@
   "daily_trade_date": "2026-12-13",
   "daily_trade_count": 0,
   "logs": [
+    "[16:37:04 PKT / 11:37 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (85%) - Price is tightly consolidating around the 3729.80 level with EMAs (9 and 21) virtually flat and converging. RSI is oscillating near the 50 neutral line, indicating a lack of clear momentum or directional trend.",
     "[16:36:59 PKT / 11:36 UTC] Manual Close @ $3729.76 | P&L: $-24.84",
     "[2026-12-13 07:30:29] Monitoring BUY @ $3743.7 (TP: $3829.69 | SL: $3717.05)",
     "[2026-12-12 17:59:05] Monitoring BUY @ $3743.7 (TP: $3829.69 | SL: $3717.05)",
@@ -219,7 +220,6 @@
     "[16:39:02 PKT / 11:39 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (60%) - Gold is in a strong uptrend with price well above EMA_9 and EMA_21, but RSI is pulling back from overbought levels (previously >80, now ~71), suggesting potential consolidation before the next directional move.",
     "[16:38:54 PKT / 11:38 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price remains above EMA 9 and 21 in an established uptrend, but the recent pullback from 3808.30 and an elevated RSI near/above 70 suggests short-term consolidation before the next directional move.",
     "[16:38:27 PKT / 11:38 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price experienced a strong impulsive rally with RSI reaching overbought levels (>80), followed by a pullback candle to 3804.3. While EMAs remain bullish, momentum is cooling off; waiting for a clearer continuation pattern or pullback setup.",
-    "[16:38:23 PKT / 11:38 UTC] Manual Close @ $3804.3 | P&L: $-4.5",
-    "[16:38:14 PKT / 11:38 UTC] Balance reset to $100.00"
+    "[16:38:23 PKT / 11:38 UTC] Manual Close @ $3804.3 | P&L: $-4.5"
   ]
 }
