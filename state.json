@@ -1,17 +1,21 @@
 {
   "balance": 167.02,
-  "active_trade": {
-    "action": "SELL",
-    "symbol": "GC=F",
-    "timeframe": "5m",
-    "entry": 3743.7,
-    "tp": 3668.83,
-    "sl": 3781.14,
-    "qty": 1.0,
-    "reason": "Sharp reversal from overbought RSI (>80) with a heavy drop breaking below EMA_9, signaling a strong short-term bearish momentum shift.",
-    "opened_at": "2026-12-13 16:37:14 PKT (11:37 UTC)"
-  },
+  "active_trade": null,
   "trade_history": [
+    {
+      "action": "SELL",
+      "symbol": "GC=F",
+      "timeframe": "5m",
+      "entry": 3743.7,
+      "tp": 3668.83,
+      "sl": 3781.14,
+      "qty": 1.0,
+      "reason": "Sharp reversal from overbought RSI (>80) with a heavy drop breaking below EMA_9, signaling a strong short-term bearish momentum shift.",
+      "opened_at": "2026-12-13 16:37:14 PKT (11:37 UTC)",
+      "exit": 3743.7,
+      "pnl": 0.0,
+      "closed_at": "2026-12-13 16:37:24 PKT (11:37 UTC)"
+    },
     {
       "action": "BUY",
       "symbol": "GC=F",
@@ -181,6 +185,7 @@
   "daily_trade_date": "2026-12-13",
   "daily_trade_count": 1,
   "logs": [
+    "[16:37:24 PKT / 11:37 UTC] Manual Close @ $3743.7 | P&L: $0.0",
     "[16:37:14 PKT / 11:37 UTC] \u2705 OPENED (01 / Max 20) SELL @ $3743.7 | TP (+2.0%): $3668.83 | SL (-1.0%): $3781.14",
     "[16:37:14 PKT / 11:37 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Sharp reversal from overbought RSI (>80) with a heavy drop breaking below EMA_9, signaling a strong short-term bearish momentum shift.",
     "[16:37:04 PKT / 11:37 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (85%) - Price is tightly consolidating around the 3729.80 level with EMAs (9 and 21) virtually flat and converging. RSI is oscillating near the 50 neutral line, indicating a lack of clear momentum or directional trend.",
@@ -229,7 +234,6 @@
     "[16:39:56 PKT / 11:39 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (60%) - Strong upward trend with EMA 9 above EMA 21, but RSI is pulling back from overbought levels (>80) indicating short-term exhaustion. Waiting for a clearer continuation or pullback setup.",
     "[16:39:51 PKT / 11:39 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Strong upward trend with EMA alignment, but RSI at 73.8 is near overbought levels after a recent pullback from 3808.3, suggesting a temporary consolidation phase.",
     "[16:39:40 PKT / 11:39 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Strong upward trend with price above EMA 9 and 21, but RSI is elevated (>70) and just pulled back from 80.2, indicating potential near-term consolidation before a clearer setup.",
-    "[16:39:02 PKT / 11:39 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (60%) - Gold is in a strong uptrend with price well above EMA_9 and EMA_21, but RSI is pulling back from overbought levels (previously >80, now ~71), suggesting potential consolidation before the next directional move.",
-    "[16:38:54 PKT / 11:38 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price remains above EMA 9 and 21 in an established uptrend, but the recent pullback from 3808.30 and an elevated RSI near/above 70 suggests short-term consolidation before the next directional move."
+    "[16:39:02 PKT / 11:39 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (60%) - Gold is in a strong uptrend with price well above EMA_9 and EMA_21, but RSI is pulling back from overbought levels (previously >80, now ~71), suggesting potential consolidation before the next directional move."
   ]
 }
