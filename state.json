@@ -1,17 +1,21 @@
 {
-  "balance": 167.02,
-  "active_trade": {
-    "action": "SELL",
-    "symbol": "GC=F",
-    "timeframe": "5m",
-    "entry": 3743.7,
-    "tp": 3668.83,
-    "sl": 3781.14,
-    "qty": 1.0,
-    "reason": "Strong bearish rejection candle at 02:55 dropping sharply from highs near 3753 to 3743.7, breaking below the EMA_9 after RSI reached overbought levels (>80).",
-    "opened_at": "2026-12-13 16:37:28 PKT (11:37 UTC)"
-  },
+  "balance": 180.86,
+  "active_trade": null,
   "trade_history": [
+    {
+      "action": "SELL",
+      "symbol": "GC=F",
+      "timeframe": "5m",
+      "entry": 3743.7,
+      "tp": 3668.83,
+      "sl": 3781.14,
+      "qty": 1.0,
+      "reason": "Strong bearish rejection candle at 02:55 dropping sharply from highs near 3753 to 3743.7, breaking below the EMA_9 after RSI reached overbought levels (>80).",
+      "opened_at": "2026-12-13 16:37:28 PKT (11:37 UTC)",
+      "exit": 3729.86,
+      "pnl": 13.84,
+      "closed_at": "2026-12-13 16:37:41 PKT (11:37 UTC)"
+    },
     {
       "action": "SELL",
       "symbol": "GC=F",
@@ -195,6 +199,7 @@
   "daily_trade_date": "2026-12-13",
   "daily_trade_count": 2,
   "logs": [
+    "[16:37:41 PKT / 11:37 UTC] Manual Close @ $3729.86 | P&L: $13.84",
     "[16:37:28 PKT / 11:37 UTC] \u2705 OPENED (02 / Max 20) SELL @ $3743.7 | TP (+2.0%): $3668.83 | SL (-1.0%): $3781.14",
     "[16:37:28 PKT / 11:37 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Strong bearish rejection candle at 02:55 dropping sharply from highs near 3753 to 3743.7, breaking below the EMA_9 after RSI reached overbought levels (>80).",
     "[16:37:24 PKT / 11:37 UTC] Manual Close @ $3743.7 | P&L: $0.0",
@@ -243,7 +248,6 @@
     "[16:40:42 PKT / 11:40 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Price remains above EMA 9 and EMA 21 showing an overall uptrend, but RSI is pulling back from overbought levels (down to 65.5) alongside a recent bearish candle, signaling short-term consolidation before a clear setup.",
     "[16:40:37 PKT / 11:40 UTC] Balance reset to $100.00",
     "[16:40:21 PKT / 11:40 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (60%) - Price remains well above rising EMAs (9 > 21) indicating a strong uptrend, but the RSI is cooling off from overbought levels and the last two candles show a minor pullback. Awaiting clearer continuation or retest of EMA_9 before entry.",
-    "[16:39:56 PKT / 11:39 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (60%) - Strong upward trend with EMA 9 above EMA 21, but RSI is pulling back from overbought levels (>80) indicating short-term exhaustion. Waiting for a clearer continuation or pullback setup.",
-    "[16:39:51 PKT / 11:39 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (65%) - Strong upward trend with EMA alignment, but RSI at 73.8 is near overbought levels after a recent pullback from 3808.3, suggesting a temporary consolidation phase."
+    "[16:39:56 PKT / 11:39 UTC] \ud83e\udde0 AI (GC=F/5m): HOLD (60%) - Strong upward trend with EMA 9 above EMA 21, but RSI is pulling back from overbought levels (>80) indicating short-term exhaustion. Waiting for a clearer continuation or pullback setup."
   ]
 }
