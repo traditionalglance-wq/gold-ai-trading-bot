@@ -1,15 +1,19 @@
 {
-  "balance": 180.86,
-  "active_trade": {
-    "action": "SELL",
-    "entry": 3743.7,
-    "tp": 3735.7,
-    "sl": 3748.7,
-    "qty": 1.0,
-    "reason": "Strong rejection and sharp drop from recent highs, breaking below EMA_9 after RSI reached overbought levels (>80).",
-    "opened_at": "2026-12-13 23:05:09"
-  },
+  "balance": 223.96,
+  "active_trade": null,
   "trade_history": [
+    {
+      "action": "SELL",
+      "entry": 3743.7,
+      "tp": 3735.7,
+      "sl": 3748.7,
+      "qty": 1.0,
+      "reason": "Strong rejection and sharp drop from recent highs, breaking below EMA_9 after RSI reached overbought levels (>80).",
+      "opened_at": "2026-12-13 23:05:09",
+      "exit": 3700.6,
+      "pnl": 43.1,
+      "closed_at": "2026-12-14 10:42:17"
+    },
     {
       "action": "SELL",
       "symbol": "GC=F",
@@ -204,9 +208,10 @@
   "bot_running": true,
   "lot_size": 1.0,
   "max_daily_trades": 6,
-  "daily_trade_date": "2026-12-13",
-  "daily_trade_count": 3,
+  "daily_trade_date": "2026-12-14",
+  "daily_trade_count": 0,
   "logs": [
+    "[2026-12-14 10:42:17] \ud83d\udd14 TAKE PROFIT HIT \u2705 @ $3700.6 | P&L: $43.1",
     "[2026-12-13 23:05:09] \u2705 OPENED (3/6) SELL @ $3743.7 | TP: $3735.7 | SL: $3748.7",
     "[2026-12-13 23:05:09] \ud83e\udde0 AI: SELL (75%) - Strong rejection and sharp drop from recent highs, breaking below EMA_9 after RSI reached overbought levels (>80).",
     "[16:52:42 PKT / 11:52 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (85%) - Price action is tightly consolidating around the EMA 9 and EMA 21 with RSI hovering near the 50 neutral level, indicating a lack of clear momentum or trend setup on the 5m chart.",
@@ -255,7 +260,6 @@
     "[21:55:21 PKT / 16:55 UTC] \u2705 OPENED (04 / Max 20) SELL @ $3756.9 | TP (+2.0%): $3681.76 | SL (-1.0%): $3794.47",
     "[21:55:21 PKT / 16:55 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (78%) - Price remains in a clear short-term downtrend below both EMA_9 and EMA_21, with EMA_9 positioned below EMA_21 and recent bearish rejection candles.",
     "[21:55:17 PKT / 16:55 UTC] Manual Close @ $3756.9 | P&L: $3.2",
-    "[21:54:59 PKT / 16:54 UTC] \u2705 OPENED (03 / Max 20) SELL @ $3760.1 | TP (+2.0%): $3684.9 | SL (-1.0%): $3797.7",
-    "[21:54:59 PKT / 16:54 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Strong downward trend with price consistently trading below both EMA_9 and EMA_21, supported by a recent sharp impulsive drop."
+    "[21:54:59 PKT / 16:54 UTC] \u2705 OPENED (03 / Max 20) SELL @ $3760.1 | TP (+2.0%): $3684.9 | SL (-1.0%): $3797.7"
   ]
 }
