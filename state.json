@@ -221,6 +221,7 @@
   "daily_trade_date": "2026-12-19",
   "daily_trade_count": 0,
   "logs": [
+    "[2026-12-19 18:54:50] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-19 14:43:18] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-19 08:41:16] Monitoring SELL @ $3675.1 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-19 02:42:49] Monitoring SELL @ $3675.1 (TP: $3626.78 | SL: $3737.81)",
@@ -269,7 +270,6 @@
     "[16:37:04 PKT / 11:37 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (85%) - Price is tightly consolidating around the 3729.80 level with EMAs (9 and 21) virtually flat and converging. RSI is oscillating near the 50 neutral line, indicating a lack of clear momentum or directional trend.",
     "[16:36:59 PKT / 11:36 UTC] Manual Close @ $3729.76 | P&L: $-24.84",
     "[2026-12-13 07:30:29] Monitoring BUY @ $3743.7 (TP: $3829.69 | SL: $3717.05)",
-    "[2026-12-12 17:59:05] Monitoring BUY @ $3743.7 (TP: $3829.69 | SL: $3717.05)",
-    "[2026-12-12 03:00:36] Monitoring BUY @ $3753.4 (TP: $3829.69 | SL: $3717.05)"
+    "[2026-12-12 17:59:05] Monitoring BUY @ $3743.7 (TP: $3829.69 | SL: $3717.05)"
   ]
 }
