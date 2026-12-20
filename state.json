@@ -221,6 +221,7 @@
   "daily_trade_date": "2026-12-20",
   "daily_trade_count": 0,
   "logs": [
+    "[2026-12-20 16:14:11] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-20 11:14:24] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-20 05:43:20] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-20 00:42:28] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
@@ -269,7 +270,6 @@
     "[16:37:28 PKT / 11:37 UTC] \u2705 OPENED (02 / Max 20) SELL @ $3743.7 | TP (+2.0%): $3668.83 | SL (-1.0%): $3781.14",
     "[16:37:28 PKT / 11:37 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Strong bearish rejection candle at 02:55 dropping sharply from highs near 3753 to 3743.7, breaking below the EMA_9 after RSI reached overbought levels (>80).",
     "[16:37:24 PKT / 11:37 UTC] Manual Close @ $3743.7 | P&L: $0.0",
-    "[16:37:14 PKT / 11:37 UTC] \u2705 OPENED (01 / Max 20) SELL @ $3743.7 | TP (+2.0%): $3668.83 | SL (-1.0%): $3781.14",
-    "[16:37:14 PKT / 11:37 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Sharp reversal from overbought RSI (>80) with a heavy drop breaking below EMA_9, signaling a strong short-term bearish momentum shift."
+    "[16:37:14 PKT / 11:37 UTC] \u2705 OPENED (01 / Max 20) SELL @ $3743.7 | TP (+2.0%): $3668.83 | SL (-1.0%): $3781.14"
   ]
 }
