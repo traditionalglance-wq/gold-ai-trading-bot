@@ -218,9 +218,10 @@
   "bot_running": true,
   "lot_size": 1.0,
   "max_daily_trades": 6,
-  "daily_trade_date": "2026-12-19",
+  "daily_trade_date": "2026-12-20",
   "daily_trade_count": 0,
   "logs": [
+    "[2026-12-20 00:42:28] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-19 21:57:16] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-19 18:54:50] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-19 14:43:18] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
@@ -269,7 +270,6 @@
     "[16:37:14 PKT / 11:37 UTC] \u2705 OPENED (01 / Max 20) SELL @ $3743.7 | TP (+2.0%): $3668.83 | SL (-1.0%): $3781.14",
     "[16:37:14 PKT / 11:37 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Sharp reversal from overbought RSI (>80) with a heavy drop breaking below EMA_9, signaling a strong short-term bearish momentum shift.",
     "[16:37:04 PKT / 11:37 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (85%) - Price is tightly consolidating around the 3729.80 level with EMAs (9 and 21) virtually flat and converging. RSI is oscillating near the 50 neutral line, indicating a lack of clear momentum or directional trend.",
-    "[16:36:59 PKT / 11:36 UTC] Manual Close @ $3729.76 | P&L: $-24.84",
-    "[2026-12-13 07:30:29] Monitoring BUY @ $3743.7 (TP: $3829.69 | SL: $3717.05)"
+    "[16:36:59 PKT / 11:36 UTC] Manual Close @ $3729.76 | P&L: $-24.84"
   ]
 }
