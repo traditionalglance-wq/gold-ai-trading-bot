@@ -218,9 +218,10 @@
   "bot_running": true,
   "lot_size": 1.0,
   "max_daily_trades": 6,
-  "daily_trade_date": "2026-12-20",
+  "daily_trade_date": "2026-12-21",
   "daily_trade_count": 0,
   "logs": [
+    "[2026-12-21 02:41:03] Monitoring SELL @ $3672.1 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-20 23:37:26] Monitoring SELL @ $3684.0 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-20 20:10:56] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-20 16:14:11] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
@@ -269,7 +270,6 @@
     "[16:38:49 PKT / 11:38 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is consolidating tightly around the EMA 9 and EMA 21 with oscillating RSI near the 50 level, showing no clear directional momentum.",
     "[16:37:45 PKT / 11:37 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price is consolidating tightly around the EMA lines with minimal directional momentum and RSI hovering near the neutral 50 level.",
     "[16:37:41 PKT / 11:37 UTC] Manual Close @ $3729.86 | P&L: $13.84",
-    "[16:37:28 PKT / 11:37 UTC] \u2705 OPENED (02 / Max 20) SELL @ $3743.7 | TP (+2.0%): $3668.83 | SL (-1.0%): $3781.14",
-    "[16:37:28 PKT / 11:37 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (75%) - Strong bearish rejection candle at 02:55 dropping sharply from highs near 3753 to 3743.7, breaking below the EMA_9 after RSI reached overbought levels (>80)."
+    "[16:37:28 PKT / 11:37 UTC] \u2705 OPENED (02 / Max 20) SELL @ $3743.7 | TP (+2.0%): $3668.83 | SL (-1.0%): $3781.14"
   ]
 }
