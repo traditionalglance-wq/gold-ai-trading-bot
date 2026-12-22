@@ -1,17 +1,21 @@
 {
-  "balance": 223.96,
-  "active_trade": {
-    "action": "SELL",
-    "symbol": "GC=F",
-    "timeframe": "5m",
-    "entry": 3700.8,
-    "tp": 3626.78,
-    "sl": 3737.81,
-    "qty": 1.0,
-    "reason": "Strong bearish momentum with price below declining EMA_9 and EMA_21, and RSI approaching oversold territory at 30.98 confirming downward pressure.",
-    "opened_at": "2026-12-14 15:42:23 PKT (10:42 UTC)"
-  },
+  "balance": 318.36,
+  "active_trade": null,
   "trade_history": [
+    {
+      "action": "SELL",
+      "symbol": "GC=F",
+      "timeframe": "5m",
+      "entry": 3700.8,
+      "tp": 3626.78,
+      "sl": 3737.81,
+      "qty": 1.0,
+      "reason": "Strong bearish momentum with price below declining EMA_9 and EMA_21, and RSI approaching oversold territory at 30.98 confirming downward pressure.",
+      "opened_at": "2026-12-14 15:42:23 PKT (10:42 UTC)",
+      "exit": 3606.4,
+      "pnl": 94.4,
+      "closed_at": "2026-12-22 08:20:31"
+    },
     {
       "action": "SELL",
       "entry": 3743.7,
@@ -221,6 +225,7 @@
   "daily_trade_date": "2026-12-22",
   "daily_trade_count": 0,
   "logs": [
+    "[2026-12-22 08:20:31] \ud83d\udd14 TAKE PROFIT HIT \u2705 @ $3606.4 | P&L: $94.4",
     "[2026-12-22 01:51:04] Monitoring SELL @ $3634.6 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-21 19:32:44] Monitoring SELL @ $3636.1 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-21 09:45:20] Monitoring SELL @ $3663.8 (TP: $3626.78 | SL: $3737.81)",
@@ -269,7 +274,6 @@
     "[16:43:06 PKT / 11:43 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is tightly consolidating with minimal volatility around the 3729.80 level, and EMAs are flat with RSI hovering near 50, indicating no clear trend or momentum setup.",
     "[16:42:01 PKT / 11:42 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (80%) - Price action is tightly consolidating near $3729.80 with EMAs virtually flat and converging, showing no clear trend or momentum.",
     "[16:40:57 PKT / 11:40 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is tightly consolidating near the EMAs with minimal movement ($3729.86 range) and RSI hovering around neutral 50, presenting no clear trend or momentum setup.",
-    "[16:39:53 PKT / 11:39 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price is consolidating tightly around the EMA 9 and EMA 21 with neutral RSI hovering near 50, showing no clear trend or momentum setup.",
-    "[16:38:49 PKT / 11:38 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is consolidating tightly around the EMA 9 and EMA 21 with oscillating RSI near the 50 level, showing no clear directional momentum."
+    "[16:39:53 PKT / 11:39 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price is consolidating tightly around the EMA 9 and EMA 21 with neutral RSI hovering near 50, showing no clear trend or momentum setup."
   ]
 }
