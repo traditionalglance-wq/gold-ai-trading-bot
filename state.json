@@ -233,6 +233,7 @@
   "daily_trade_date": "2026-12-23",
   "daily_trade_count": 0,
   "logs": [
+    "[2026-12-23 07:50:50] Monitoring BUY @ $3618.5 (TP: $3622.0 | SL: $3611.0)",
     "[2026-12-23 01:35:58] Monitoring BUY @ $3614.9 (TP: $3622.0 | SL: $3611.0)",
     "[2026-12-22 21:24:22] \u2705 OPENED (1/6) BUY @ $3615.9 | TP: $3622.0 | SL: $3611.0",
     "[2026-12-22 21:24:22] \ud83e\udde0 AI: BUY (75%) - Price is holding above both EMA_9 and EMA_21 with a bullish alignment, and RSI shows steady upward momentum without being overbought.",
@@ -281,7 +282,6 @@
     "[16:48:26 PKT / 11:48 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is tightly consolidating around the EMA 9 and EMA 21 with RSI hovering near the 50 neutral level, lacking a clear directional momentum setup.",
     "[16:47:22 PKT / 11:47 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is tightly consolidating around the EMA 9 and EMA 21 with RSI hovering near the neutral 50 line, indicating a lack of clear trend or momentum.",
     "[16:46:18 PKT / 11:46 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price action is tightly consolidating near the EMAs with RSI fluctuating around the 50 neutral level, showing no clear directional momentum.",
-    "[16:45:14 PKT / 11:45 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (70%) - Price is tightly consolidating around the EMA_9 and EMA_21 with flat momentum and RSI hovering near 50. No clear trend breakout.",
-    "[16:44:10 PKT / 11:44 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (60%) - Price is tightly consolidating around the EMA 9 and EMA 21 with oscillating RSI near 50, showing no clear trend or momentum setup."
+    "[16:45:14 PKT / 11:45 UTC] \ud83e\udde0 AI (XAU/USD (Twelve Data)/5m): HOLD (70%) - Price is tightly consolidating around the EMA_9 and EMA_21 with flat momentum and RSI hovering near 50. No clear trend breakout."
   ]
 }
