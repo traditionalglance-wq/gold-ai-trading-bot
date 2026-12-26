@@ -237,6 +237,7 @@
   "daily_trade_date": "2026-12-26",
   "daily_trade_count": 0,
   "logs": [
+    "[2026-12-26 18:21:15] \ud83e\udde0 AI: HOLD (50%) - Price is consolidating below both EMA 9 and EMA 21 with RSI hovering around neutral 46, lacking a clear momentum direction.",
     "[2026-12-26 13:32:30] \ud83e\udde0 AI: HOLD (50%) - Price is trading below both EMA_9 and EMA_21 with a bearish slope, but RSI is neutral and consolidating near 46. No clear high-probability setup at the moment.",
     "[2026-12-26 06:19:59] \ud83e\udde0 AI: HOLD (50%) - Price is trading below both EMA_9 and EMA_21 indicating a short-term downtrend, but RSI is neutral (~46) with mixed candles and no strong momentum trigger for a high-probability entry.",
     "[2026-12-26 00:18:40] \ud83e\udde0 AI: HOLD (50%) - Price is consolidating below both EMA_9 and EMA_21 with RSI hovering near neutral levels (46). No clear momentum or high-probability breakout setup present.",
@@ -285,7 +286,6 @@
     "[2026-12-16 14:55:29] Monitoring SELL @ $3665.1 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-16 03:40:14] Monitoring SELL @ $3700.6 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-15 08:00:54] Monitoring SELL @ $3731.0 (TP: $3626.78 | SL: $3737.81)",
-    "[15:42:23 PKT / 10:42 UTC] \u2705 OPENED (01 / Max 20) SELL @ $3700.8 | TP (+2.0%): $3626.78 | SL (-1.0%): $3737.81",
-    "[15:42:23 PKT / 10:42 UTC] \ud83e\udde0 AI (GC=F/5m): SELL (78%) - Strong bearish momentum with price below declining EMA_9 and EMA_21, and RSI approaching oversold territory at 30.98 confirming downward pressure."
+    "[15:42:23 PKT / 10:42 UTC] \u2705 OPENED (01 / Max 20) SELL @ $3700.8 | TP (+2.0%): $3626.78 | SL (-1.0%): $3737.81"
   ]
 }
