@@ -237,6 +237,7 @@
   "daily_trade_date": "2026-12-27",
   "daily_trade_count": 0,
   "logs": [
+    "[2026-12-27 07:49:38] \ud83e\udde0 AI: HOLD (50%) - Price is trading below both EMA 9 and EMA 21 showing short-term bearish pressure, but RSI is neutral (~46) and recent candles show consolidation without a high-probability breakout setup.",
     "[2026-12-27 01:41:10] \ud83e\udde0 AI: HOLD (50%) - Price is trading below both EMA 9 and EMA 21, showing short-term bearish pressure, but RSI is neutral (~46) with mixed candles and no clear high-probability breakout or reversal setup.",
     "[2026-12-26 22:14:01] \ud83e\udde0 AI: HOLD (40%) - Price is trading below both EMA 9 and EMA 21 showing a slight bearish bias, but RSI is neutral around 46 and price action shows mixed consolidation. No high-probability setup present.",
     "[2026-12-26 18:21:15] \ud83e\udde0 AI: HOLD (50%) - Price is consolidating below both EMA 9 and EMA 21 with RSI hovering around neutral 46, lacking a clear momentum direction.",
@@ -285,7 +286,6 @@
     "[2026-12-17 08:57:53] Monitoring SELL @ $3698.2 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-17 02:47:32] Monitoring SELL @ $3698.7 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-16 22:33:11] Monitoring SELL @ $3676.5 (TP: $3626.78 | SL: $3737.81)",
-    "[2026-12-16 14:55:29] Monitoring SELL @ $3665.1 (TP: $3626.78 | SL: $3737.81)",
-    "[2026-12-16 03:40:14] Monitoring SELL @ $3700.6 (TP: $3626.78 | SL: $3737.81)"
+    "[2026-12-16 14:55:29] Monitoring SELL @ $3665.1 (TP: $3626.78 | SL: $3737.81)"
   ]
 }
