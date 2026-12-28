@@ -257,6 +257,7 @@
   "daily_trade_date": "2026-12-28",
   "daily_trade_count": 1,
   "logs": [
+    "[2026-12-28 21:31:58] Monitoring BUY @ $3608.1 (TP: $3620.0 | SL: $3608.0)",
     "[2026-12-28 11:10:16] \u2705 OPENED (1/6) BUY @ $3614.0 | TP: $3620.0 | SL: $3608.0",
     "[2026-12-28 11:10:16] \ud83e\udde0 AI: BUY (75%) - Price is crossing back above the EMA_9 and EMA_21 with a bullish recovery from recent lows, showing short-term upward momentum.",
     "[2026-12-28 02:57:45] \ud83d\udd14 STOP LOSS HIT \ud83d\uded1 @ $3615.1 | P&L: $-36.3",
@@ -305,7 +306,6 @@
     "[2026-12-18 23:39:23] Monitoring SELL @ $3675.1 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-18 20:05:25] Monitoring SELL @ $3671.9 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-18 15:38:11] Monitoring SELL @ $3654.0 (TP: $3626.78 | SL: $3737.81)",
-    "[2026-12-18 08:53:59] Monitoring SELL @ $3687.4 (TP: $3626.78 | SL: $3737.81)",
-    "[2026-12-18 02:44:35] Monitoring SELL @ $3701.4 (TP: $3626.78 | SL: $3737.81)"
+    "[2026-12-18 08:53:59] Monitoring SELL @ $3687.4 (TP: $3626.78 | SL: $3737.81)"
   ]
 }
