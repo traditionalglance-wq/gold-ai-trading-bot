@@ -1,15 +1,19 @@
 {
-  "balance": 292.36,
-  "active_trade": {
-    "action": "BUY",
-    "entry": 3651.4,
-    "tp": 3658.4,
-    "sl": 3646.4,
-    "qty": 1.0,
-    "reason": "Bullish momentum shift as EMA 9 crosses above EMA 21, supported by a strong impulsive green candle pushing RSI up to 58.5.",
-    "opened_at": "2026-12-27 23:15:42"
-  },
+  "balance": 256.06,
+  "active_trade": null,
   "trade_history": [
+    {
+      "action": "BUY",
+      "entry": 3651.4,
+      "tp": 3658.4,
+      "sl": 3646.4,
+      "qty": 1.0,
+      "reason": "Bullish momentum shift as EMA 9 crosses above EMA 21, supported by a strong impulsive green candle pushing RSI up to 58.5.",
+      "opened_at": "2026-12-27 23:15:42",
+      "exit": 3615.1,
+      "pnl": -36.3,
+      "closed_at": "2026-12-28 02:57:45"
+    },
     {
       "action": "BUY",
       "entry": 3615.9,
@@ -242,9 +246,10 @@
   "bot_running": true,
   "lot_size": 1.0,
   "max_daily_trades": 6,
-  "daily_trade_date": "2026-12-27",
-  "daily_trade_count": 1,
+  "daily_trade_date": "2026-12-28",
+  "daily_trade_count": 0,
   "logs": [
+    "[2026-12-28 02:57:45] \ud83d\udd14 STOP LOSS HIT \ud83d\uded1 @ $3615.1 | P&L: $-36.3",
     "[2026-12-27 23:15:42] \u2705 OPENED (1/6) BUY @ $3651.4 | TP: $3658.4 | SL: $3646.4",
     "[2026-12-27 23:15:42] \ud83e\udde0 AI: BUY (78%) - Bullish momentum shift as EMA 9 crosses above EMA 21, supported by a strong impulsive green candle pushing RSI up to 58.5.",
     "[2026-12-27 19:36:17] \ud83e\udde0 AI: HOLD (60%) - Price is consolidating near EMAs with RSI neutral around 46, showing lack of clear directional momentum.",
@@ -293,7 +298,6 @@
     "[2026-12-18 08:53:59] Monitoring SELL @ $3687.4 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-18 02:44:35] Monitoring SELL @ $3701.4 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-17 23:35:50] Monitoring SELL @ $3709.9 (TP: $3626.78 | SL: $3737.81)",
-    "[2026-12-17 20:03:18] Monitoring SELL @ $3730.9 (TP: $3626.78 | SL: $3737.81)",
-    "[2026-12-17 15:44:53] Monitoring SELL @ $3689.0 (TP: $3626.78 | SL: $3737.81)"
+    "[2026-12-17 20:03:18] Monitoring SELL @ $3730.9 (TP: $3626.78 | SL: $3737.81)"
   ]
 }
