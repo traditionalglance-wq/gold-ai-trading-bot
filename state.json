@@ -1,15 +1,19 @@
 {
-  "balance": 256.06,
-  "active_trade": {
-    "action": "BUY",
-    "entry": 3614.0,
-    "tp": 3620.0,
-    "sl": 3608.0,
-    "qty": 1.0,
-    "reason": "Price is crossing back above the EMA_9 and EMA_21 with a bullish recovery from recent lows, showing short-term upward momentum.",
-    "opened_at": "2026-12-28 11:10:16"
-  },
+  "balance": 267.26,
+  "active_trade": null,
   "trade_history": [
+    {
+      "action": "BUY",
+      "entry": 3614.0,
+      "tp": 3620.0,
+      "sl": 3608.0,
+      "qty": 1.0,
+      "reason": "Price is crossing back above the EMA_9 and EMA_21 with a bullish recovery from recent lows, showing short-term upward momentum.",
+      "opened_at": "2026-12-28 11:10:16",
+      "exit": 3625.2,
+      "pnl": 11.2,
+      "closed_at": "2026-12-29 03:58:33"
+    },
     {
       "action": "BUY",
       "entry": 3651.4,
@@ -254,9 +258,10 @@
   "bot_running": true,
   "lot_size": 1.0,
   "max_daily_trades": 6,
-  "daily_trade_date": "2026-12-28",
-  "daily_trade_count": 1,
+  "daily_trade_date": "2026-12-29",
+  "daily_trade_count": 0,
   "logs": [
+    "[2026-12-29 03:58:33] \ud83d\udd14 TAKE PROFIT HIT \u2705 @ $3625.2 | P&L: $11.2",
     "[2026-12-28 21:31:58] Monitoring BUY @ $3608.1 (TP: $3620.0 | SL: $3608.0)",
     "[2026-12-28 11:10:16] \u2705 OPENED (1/6) BUY @ $3614.0 | TP: $3620.0 | SL: $3608.0",
     "[2026-12-28 11:10:16] \ud83e\udde0 AI: BUY (75%) - Price is crossing back above the EMA_9 and EMA_21 with a bullish recovery from recent lows, showing short-term upward momentum.",
@@ -305,7 +310,6 @@
     "[2026-12-19 02:42:49] Monitoring SELL @ $3675.1 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-18 23:39:23] Monitoring SELL @ $3675.1 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-18 20:05:25] Monitoring SELL @ $3671.9 (TP: $3626.78 | SL: $3737.81)",
-    "[2026-12-18 15:38:11] Monitoring SELL @ $3654.0 (TP: $3626.78 | SL: $3737.81)",
-    "[2026-12-18 08:53:59] Monitoring SELL @ $3687.4 (TP: $3626.78 | SL: $3737.81)"
+    "[2026-12-18 15:38:11] Monitoring SELL @ $3654.0 (TP: $3626.78 | SL: $3737.81)"
   ]
 }
