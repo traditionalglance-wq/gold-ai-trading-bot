@@ -270,9 +270,10 @@
   "bot_running": true,
   "lot_size": 1.0,
   "max_daily_trades": 6,
-  "daily_trade_date": "2026-12-31",
+  "daily_trade_date": "2027-01-01",
   "daily_trade_count": 0,
   "logs": [
+    "[2027-01-01 03:45:26] \u26a0\ufe0f Gold price fetch nahi ho saki.",
     "[2026-12-31 23:03:25] \u26a0\ufe0f Gold price fetch nahi ho saki.",
     "[2026-12-31 17:51:20] \u26a0\ufe0f Gold price fetch nahi ho saki.",
     "[2026-12-31 10:02:28] \u26a0\ufe0f Gold price fetch nahi ho saki.",
@@ -321,7 +322,6 @@
     "[2026-12-21 09:45:20] Monitoring SELL @ $3663.8 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-21 02:41:03] Monitoring SELL @ $3672.1 (TP: $3626.78 | SL: $3737.81)",
     "[2026-12-20 23:37:26] Monitoring SELL @ $3684.0 (TP: $3626.78 | SL: $3737.81)",
-    "[2026-12-20 20:10:56] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)",
-    "[2026-12-20 16:14:11] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)"
+    "[2026-12-20 20:10:56] Monitoring SELL @ $3677.9 (TP: $3626.78 | SL: $3737.81)"
   ]
 }
